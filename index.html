@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>SAHIFA</title>
 <script src="config.js" onerror="void 0"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -312,8 +312,30 @@ svg.ic{width:100%;height:100%;display:block}
 .pc1 small{display:block;font-size:9px;opacity:.82;text-transform:uppercase;letter-spacing:.03em}.pc1 b{display:block;font-size:12px;font-weight:700;margin-top:1px;font-variant-numeric:tabular-nums}
 .pc1.on{background:rgba(255,255,255,.96);color:#0f2044}.pc1.on small{opacity:.7}
 @media(min-width:900px){.pnm{font-size:30px}.pry .pr2 b{font-size:30px}.pc1 b{font-size:14px}.pc1 small{font-size:10px}}
+
+/* v2026.11.9 */
+html,body{max-width:100%;overflow-x:clip}.app,main{max-width:100%;overflow-x:clip}
+.dg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dc{min-width:0;padding:10px}.dc .t{height:50px;font-size:13px;margin-bottom:8px}
+.dc b{overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
+.dc small{display:block;overflow-wrap:anywhere}.dc .ac2 button{min-width:0;padding:0;height:30px}
+.ag span span{display:inline;margin:0;font-size:inherit;color:inherit}
+.top{gap:8px;padding:10px 12px}.top .tt{flex:1;min-width:0}
+.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em;font-size:10px}
+@media(min-width:900px){.dg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+
+/* v2026.11.10 */
+#boot{position:fixed;inset:0;z-index:400;background:linear-gradient(160deg,#eaf0ff,#d9e5ff);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#4a5b82;font-size:13px}
+html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.ready) .dsb{visibility:hidden}
+.bspin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(37,99,235,.2);border-top-color:#2563eb;animation:bsp .8s linear infinite}@keyframes bsp{to{transform:rotate(360deg)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #boot{background:linear-gradient(160deg,#0b1430,#101c3d);color:#9db0da}}
+[data-act=fback],[data-act=frn],[data-act=fdl]{white-space:nowrap;width:auto;flex:none;padding:9px 14px;font-size:13px}
+.bn2{width:100%;max-width:100vw}
 </style></head>
 <body class="onhome">
+<script>(function(){var a=window.SANTRI_API||"";if(/^https:\/\//.test(a)){document.documentElement.className+=" rm";setTimeout(function(){document.documentElement.classList.add("ready")},15000)}})()</script>
+<div id="boot"><i class="lgm" style="width:84px;height:120px"></i><div class="bspin"></div><small>Memuat data...</small></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gBl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6bb6ff"/><stop offset="1" stop-color="#1f6fe5"/></linearGradient>
 <linearGradient id="gBd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86f2"/><stop offset="1" stop-color="#143f9e"/></linearGradient>
@@ -368,18 +390,18 @@ svg.ic{width:100%;height:100%;display:block}
 <p class="ltag">BELAJAR • MENGHAFAL • BERTUMBUH BERSAMA</p></div></div>
 <div class="app">
 <header class="top"><button class="ib" id="back" style="display:none">‹</button><div class="logo lw"><i class="lgm"></i></div>
-<div><h1>SAHIFA</h1><small id="orgT"></small></div><div class="sp"></div>
-<button class="ib" id="who" style="width:auto;padding:0 12px;font-size:12px;font-weight:700">👤 Admin</button><button class="ib" id="theme">🌙</button></header>
+<div class="tt"><h1>SAHIFA</h1><small id="orgT"></small></div>
+<button class="ib" id="who" style="width:auto;height:34px;padding:0 10px;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">👤 Admin</button><button class="ib" id="theme">🌙</button></header>
 <div id="demoBar" style="display:none;background:#fdf1e3;color:#8a4b00;font-size:12px;line-height:1.5;padding:8px 14px;text-align:center;border-bottom:1px solid #f0d9b5">⚠ MODE DEMO: aplikasi belum terhubung ke Google Spreadsheet. Data hanya di perangkat ini dan santri belum bisa login. Isi alamat Apps Script di <b>config.js</b> (lihat panduan).</div>
 <main>
 <div class="card note" id="gate" style="display:none;margin-bottom:12px"></div>
 <section class="view on" id="v-home"><div class="dash" id="dash"></div><div id="legacy" hidden><span id="hn"></span><span id="s1"></span><span id="s2"></span><span id="s3"></span></div></section>
 <section class="view" id="v-act"><div class="hd"><h2>Pengumuman &amp; Jadwal</h2><p>Informasi terbaru dari pengurus</p></div><h3 class="seg">Pengumuman<button class="mini adm" data-act="anp">+ Tambah</button></h3><div id="pnl"></div><h3 class="seg">Jadwal Terdekat<button class="mini adm" data-act="aag">+ Tambah</button></h3><div id="agl"></div></section>
-<section class="view" id="v-org"><div class="card ag"><div class="ad">🏛</div><div style="flex:1"><b id="orgN"></b><span><span id="onum">10</span> organisasi · <span id="tot">0</span> pengurus</span></div><button class="ib" data-act="eon">✎</button></div><button class="btn" style="width:100%;margin-bottom:12px" data-act="apeng">+ Tambah Pengurus (jabatan, nama, kelas, kamar)</button><h3 class="seg">Struktur Kepengurusan<button class="mini" data-act="aorg">+ Tambah organisasi</button></h3><div id="orgs"></div></section>
+<section class="view" id="v-org"><div class="card ag"><div class="ad">🏛</div><div style="flex:1"><b id="orgN"></b><span><span id="onum">10</span> organisasi · <span id="tot">0</span> pengurus</span></div><button class="ib" data-act="eon">✎</button></div><button class="btn" style="width:100%;margin-bottom:12px" data-act="apeng">+ Tambah Pengurus</button><h3 class="seg">Struktur Kepengurusan<button class="mini" data-act="aorg">+ Tambah organisasi</button></h3><div id="orgs"></div></section>
 <section class="view" id="v-mat"><button class="btn" style="width:100%;margin-bottom:12px" data-act="gdl" data-a="M">+ Tambah dari Google Drive</button><input type="file" id="fiM" accept=".doc,.docx,.pdf" multiple hidden><div class="dg" id="dM"></div></section>
 <section class="view" id="v-pus"><button class="btn adm" style="width:100%;margin-bottom:10px" data-act="ubm">⬆ Upload Berkas ▾</button><input type="file" id="fiK" accept=".pdf,application/pdf" multiple hidden><div id="upg" style="font-size:12px;color:var(--soft);line-height:1.6;margin-bottom:8px"></div><input type="file" id="fiP" accept=".pdf" multiple hidden><input class="srch" id="ps" placeholder="Cari kitab..."><div id="fnav"></div><div class="dg" id="dP"></div></section>
 
-<section class="view" id="v-san"><div class="up" data-up="xi"><div style="font-size:26px">📊</div><b>Unggah data santri (Excel)</b><div style="font-size:11.5px;color:var(--soft);margin-top:4px">Kolom: Nama, Tempat Tanggal Lahir, Alamat, Kelas, Kamar, No. WhatsApp</div></div><input type="file" id="xi" accept=".xlsx,.xls,.csv" hidden>
+<section class="view" id="v-san"><div class="card adm" style="padding:12px 14px;margin-bottom:12px"><b style="font-size:13.5px">Edit lewat Google Spreadsheet</b><p style="margin:4px 0 9px;font-size:12px;color:var(--soft);line-height:1.5">Tambah, ubah, atau hapus baris di tab <b>Santri</b> pada Spreadsheet (kosongkan kolom ID untuk santri baru). Kolom <b>Akun</b>: isi <b>Buat</b>, <b>Reset</b>, atau <b>Hapus</b> untuk mengatur akun login. Lalu ketuk Sinkron.</p><div class="seg" style="gap:8px"><button class="btn" style="flex:1" data-act="syn">⟳ Sinkron</button><button class="btn o" style="flex:1" data-act="sheet">Buka Spreadsheet</button></div></div><div class="up" data-up="xi"><div style="font-size:26px">📊</div><b>Unggah data santri (Excel)</b><div style="font-size:11.5px;color:var(--soft);margin-top:4px">Kolom: Nama, Tempat Tanggal Lahir, Alamat, Kelas, Kamar, No. WhatsApp</div></div><input type="file" id="xi" accept=".xlsx,.xls,.csv" hidden>
 <div class="seg" style="margin-bottom:10px"><input class="srch" id="ss" placeholder="Cari santri..." style="margin:0;flex:1;margin-right:8px"><button class="btn" data-act="sad">+ Santri</button><button class="btn o" data-act="sx" style="margin-left:6px">⬇ Excel</button></div><div id="sl"></div><button class="add adm" data-act="mkall">🔑 Buat akun semua santri (unduh Excel)</button></section>
 <section class="view" id="v-abs"><div id="ab"></div></section>
 <section class="view" id="v-rap"><div id="rp"></div></section>
@@ -475,8 +497,8 @@ var NM="Ahmad Fauzan,Muhammad Rizki,Bilal Hakim,Umar Abdullah,Siti Aminah,Nur Ha
 function seed(){var id=1,k=0,O=T.map(function(t,i){return{id:i+1,n:t[0],open:i===0,m:t[1].split(",").map(function(r){k++;return{id:id++,n:NM[(k*4)%NM.length],j:r,k:KL[k%KL.length],r:'A-'+(k%9+1)}})}});
  var s1=mk(101,"Ahmad Fauzan","Malang, 12 Mei 2010","Jl. Merdeka No. 5, Malang","Kelas 2 Tsanawiyah","A-3"),s2=mk(102,"Muhammad Rizki","Surabaya, 3 Maret 2009","Jl. Pahlawan No. 18, Surabaya","Kelas 3 Tsanawiyah","B-1"),s3=mk(103,"Bilal Hakim","Blitar, 20 Januari 2008","Dsn. Sumber, Blitar","Kelas 1 Aliyah","B-4");
  s1.nilai=[{m:'Fiqih',v:88},{m:'Nahwu',v:82}];s1.absen=[{d:'2026-07-10',s:'Hadir'},{d:'2026-07-11',s:'Hadir'},{d:'2026-07-12',s:'Izin'}];s1.haf=[{s:"An-Naba'",a:'1-40',d:'2026-07-01'}];s1.tab=[{t:'2026-07-01T08:00:00.000Z',j:'Pemasukan',n:200000,k:'Uang saku'}];
- return{org:"FS2M JABODETABEK",O:O,nid:1000,S:[s1,s2,s3],P:[],M:[{id:1,n:"Notulensi Rapat Pleno I",t:"doc",z:"248 KB",d:"2 Jul 2026"},{id:2,n:"Tata Tertib Sidang Tahunan",t:"pdf",z:"512 KB",d:"28 Jun 2026"}],log:[]}}
-var DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}var fresh=!DB||!DB.S;if(fresh){DB=seed();addDemo()}
+ return{org:"Pondok Pesantren Al-Amin",O:O,nid:1000,S:[s1,s2,s3],P:[],M:[{id:1,n:"Notulensi Rapat Pleno I",t:"doc",z:"248 KB",d:"2 Jul 2026"},{id:2,n:"Tata Tertib Sidang Tahunan",t:"pdf",z:"512 KB",d:"28 Jun 2026"}],log:[]}}
+var DB,fresh;if(/^https:\/\//.test(window.SANTRI_API||'')){try{localStorage.removeItem(KEY)}catch(e){}DB={org:window.SANTRI_ORG||'FS2M JABODETABEK',O:[],nid:1000,S:[],P:[],M:[],G:[],N:[],F:[],log:[]};fresh=false}else{try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}fresh=!DB||!DB.S;if(fresh){DB=seed();addDemo()}}
 var ADMV=['org','mat','san','log','abs','gd'],JNS=['Pemasukan','Pengeluaran'],KEP=['Uang saku','Jajan / kantin','Buku & kitab','Kebutuhan harian','Syahriyah / iuran','Kesehatan','Transportasi','Lainnya'];
 function sn(id){return DB.S.filter(function(s){return s.id==id})[0]}
 function adm(){return me==='admin'}
@@ -519,7 +541,7 @@ function renderTab(){var id=adm()?(tsel||(DB.S[0]||{}).id):me,s=sn(id);if(!s){$(
 function sec(t,b,a){return '<h3 class="seg">'+t+(a&&adm()?'<button class="mini" data-act="'+a+'">+ Tambah</button>':'')+'</h3><div class="card" style="padding:4px 14px">'+b+'</div>'}
 function kv(a,b){return '<div class="kv"><span>'+a+'</span><b>'+esc(b)+'</b></div>'}
 function list(a,f){return a.length?a.map(f).join(''):'<div class="note">Belum ada data.</div>'}
-function akunSec(s){var k=KK[s.id]||'-',t="Assalamu'alaikum "+s.n+". Akun Aplikasi Santri Anda sudah dibuat.\n1. Buka: "+ARTURL+"\n2. Masuk dengan akun claude.ai Anda\n3. Masukkan kode akses: "+k;return sec('Akun Santri',kv('Kode akses',k)+kv('Status',s.uid?'Tertaut ke akun claude.ai':'Belum tertaut')+'<div class="seg" style="gap:8px;padding:10px 0"><a class="btn o" style="flex:1;text-decoration:none;color:var(--tx)" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">Kirim via WhatsApp</a><button class="btn o" style="flex:1" data-act="kreset" data-a="'+s.id+'">Reset kode</button></div><button class="btn o" style="width:100%;color:#c24b4b;margin-bottom:10px" data-act="sdel" data-a="'+s.id+'">Hapus santri</button>')}
+function akunSec(s){var k=KK[s.id]||'-',t="Assalamu'alaikum "+s.n+". Akun SAHIFA Anda sudah dibuat.\n1. Buka: "+ARTURL+"\n2. Masuk dengan akun claude.ai Anda\n3. Masukkan kode akses: "+k;return sec('Akun Santri',kv('Kode akses',k)+kv('Status',s.uid?'Tertaut ke akun claude.ai':'Belum tertaut')+'<div class="seg" style="gap:8px;padding:10px 0"><a class="btn o" style="flex:1;text-decoration:none;color:var(--tx)" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">Kirim via WhatsApp</a><button class="btn o" style="flex:1" data-act="kreset" data-a="'+s.id+'">Reset kode</button></div><button class="btn o" style="width:100%;color:#c24b4b;margin-bottom:10px" data-act="sdel" data-a="'+s.id+'">Hapus santri</button>')}
 function renderPro(){var s=sn(adm()?viewS:me);if(!s){$('pr').innerHTML='';return}var c={Hadir:0,Izin:0,Sakit:0,Alpa:0};s.absen.forEach(function(x){c[x.s]=(c[x.s]||0)+1});
  $('pr').innerHTML='<div class="hd">'+(adm()?hdrAv(s):avh(s,'big'))+'<h2>'+esc(s.n)+'</h2><p>'+esc(s.kl)+' · Kamar '+esc(s.km)+' · '+(s.aktif?'Akun aktif':'Akun nonaktif')+'</p></div>'+
  (adm()?'<div class="seg" style="gap:8px;margin-bottom:6px"><button class="btn o" style="flex:1" data-act="sed">✎ Edit biodata</button><button class="btn o" style="flex:1" data-act="stg" data-a="'+s.id+'">'+(s.aktif?'Nonaktifkan':'Aktifkan')+'</button></div>':'')+
@@ -718,11 +740,11 @@ var API=(window.SANTRI_API&&/^https:\/\//.test(window.SANTRI_API))?window.SANTRI
 try{TOK=localStorage.getItem('santri-tok')||sessionStorage.getItem('santri-tok')||''}catch(e){}
 function ensureK(){}
 function api(a,d){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a:a,tok:TOK},d||{}))}).then(function(r){return r.json()})}
-var APP_VER='2026.11.8',SRV='';
+var APP_VER='2026.11.10',SRV='';
 function setVer(){var e=$('ver');if(e)e.textContent='Versi aplikasi '+APP_VER+(REMOTE?' · versi server '+(SRV||'lama (perbarui Code.gs)'):'')}
 function setSync(t){var e=$('syn');if(e)e.textContent=t}
 function save(){if(!REMOTE){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}return}if(me!=='admin'||!LOADED)return;clearTimeout(stm);SAV=true;setSync('Menyimpan...');
- stm=setTimeout(function(){api('save',{db:DB}).then(function(r){SAV=false;if(!r.ok)toast('Gagal menyimpan: '+(r.err||''));else setSync('Tersimpan ke Google Spreadsheet '+new Date().toLocaleTimeString('id-ID'))}).catch(function(){SAV=false;toast('Gagal terhubung ke server')})},600)}
+ stm=setTimeout(function(){api('save',{db:DB}).then(function(r){SAV=false;if(!r.ok)toast('Gagal menyimpan: '+(r.err||''));else{setSync('Tersimpan ke Google Spreadsheet '+new Date().toLocaleTimeString('id-ID'));if(r.sync&&r.sync.tables&&r.sync.tables.length&&r.db){DB=r.db;fixDB();renderAll();toast(syncMsg(r.sync))}}}).catch(function(){SAV=false;toast('Gagal terhubung ke server')})},600)}
 function lg(a){var e={t:Date.now(),w:who(),a:a};if(REMOTE){api('act',{t:a}).catch(function(){});ACT.unshift(e);if(ACT.length>100)ACT.length=100;return}DB.log.unshift(e);if(DB.log.length>200)DB.log.length=200;save()}
 function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'}
 function seenTxt(x){return x.un?(SEEN[x.n]?' · aktif '+ago(SEEN[x.n]):' · belum pernah masuk'):' · belum ada akun'}
@@ -733,21 +755,21 @@ function dlBlob(f,nm){var a=document.createElement('a');a.href=URL.createObjectU
 var _ra=renderAll;renderAll=function(){try{_ra()}catch(e){console.error('renderAll',e);[renderAg,renderPn,renderAbs,renderRap,renderO,function(){renderF('M','dM')},function(){renderF('P','dP')},renderS,renderTab,renderPro,renderLog].forEach(function(f){try{f()}catch(x){console.error(x)}})}var st=document.querySelector('.stats');if(st)st.style.display=adm()?'':'none'};
 var _go=go;go=function(v){_go(v);if(REMOTE&&!adm()&&LOADED&&!SEENV[v]){SEENV[v]=1;lg('Membuka menu '+({home:'Beranda',pus:'Perpustakaan',tab:'Tabungan',qur:"Al-Qur'an",pro:'Profil',rap:'Raport',menu:'Menu'}[v]||v))}};
 /* login */
-function showLogin(msg){$('lgn').style.display='flex';$('le').textContent=msg||''}
-function fixDB(){['O','S','P','M','G','N'].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});if(!DB.log)DB.log=[];DB.S.forEach(function(x){['nilai','absen','haf','tab'].forEach(function(k){if(!Array.isArray(x[k]))x[k]=[]})});
+function showLogin(msg){document.documentElement.classList.add('ready');$('lgn').style.display='flex';$('le').textContent=msg||''}
+function fixDB(){var OD=window.SANTRI_ORG||'FS2M JABODETABEK';if(typeof DB.org!=='string'||!DB.org||/^Pondok Pesantren( Al-Amin)?$/.test(DB.org))DB.org=OD;['O','S','P','M','G','N'].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});if(!DB.log)DB.log=[];DB.S.forEach(function(x){['nilai','absen','haf','tab'].forEach(function(k){if(!Array.isArray(x[k]))x[k]=[]})});
  if(!Array.isArray(DB.F))DB.F=['Fiqih','Ushul Fiqih','Nahwu','Sharaf','Balaghah','Mantiq','Tafsir',"Ulumul Qur'an",'Hadis','Mushthalah Hadis','Akidah / Tauhid','Tasawuf / Akhlak','Tarikh / Sirah','Faraidh','Tajwid / Qiraat','Lainnya'];
  DB.P.forEach(function(q){if(q.f&&DB.F.indexOf(q.f)<0)DB.F.push(q.f)})}
-function applyLoad(r,first){DB=r.db||{org:'FS2M JABODETABEK',O:[],nid:1000,S:[],P:[],M:[],G:[],N:[],log:[]};fixDB();ACT=r.log||[];SEEN=r.seen||{};
+function applyLoad(r,first){document.documentElement.classList.add('ready');DB=r.db||{org:'Pondok Pesantren',O:[],nid:1000,S:[],P:[],M:[],G:[],N:[],log:[]};fixDB();ACT=r.log||[];SEEN=r.seen||{};if(r.sheetUrl)SHEET_URL=r.sheetUrl;
  if(first){me=r.role==='admin'?'admin':r.sid;viewS=me==='admin'?null:me;tsel=null;tabQ='';absK='Semua';curFan=null;LOADED=true;SEENV={};$('lgn').style.display='none';
   if(me==='admin'&&!DB.O.length){DB.O.push({id:1,n:'Dewan Harian',open:true,m:[]});save()}}
- renderAll();if(first){SRV=r.ver||'';setVer();go('home');setSync('Terhubung ke Google Spreadsheet');if(r.role==='admin'&&SRV<MIN_SRV)setTimeout(function(){toast('Code.gs di Apps Script belum versi terbaru. Tempel Code.gs baru lalu Terapkan Versi baru.')},800)}}
+ renderAll();if(first){SRV=r.ver||'';setVer();go('home');setSync('Terhubung ke Google Spreadsheet');if(r.role==='admin'&&SRV<MIN_SRV)setTimeout(function(){toast('Code.gs di Apps Script belum versi terbaru. Tempel Code.gs baru lalu Terapkan Versi baru.')},800);if(r.role==='admin'&&r.sync&&r.sync.tables&&r.sync.tables.length)setTimeout(function(){toast(syncMsg(r.sync))},1600)}}
 function loadRemote(){return api('load').then(function(r){if(!r.ok){TOK='';try{localStorage.removeItem('santri-tok'),sessionStorage.removeItem('santri-tok')}catch(e){}showLogin(r.err);return}applyLoad(r,true)}).catch(function(){showLogin('Tidak bisa terhubung ke server. Periksa internet Anda.')})}
 $('lb').onclick=function(){var u=$('lu').value.trim(),p=$('lp').value;if(!u||!p){$('le').textContent='Isi username dan kata sandi';return}$('lb').disabled=true;$('le').textContent='';
  api('login',{u:u,p:p}).then(function(r){$('lb').disabled=false;if(!r.ok){$('le').textContent=r.err||'Gagal masuk';return}TOK=r.tok;try{(($('lrem')&&!$('lrem').checked)?sessionStorage:localStorage).setItem('santri-tok',TOK)}catch(e){}$('lp').value='';return loadRemote()}).catch(function(){$('lb').disabled=false;$('le').textContent='Tidak bisa terhubung ke server'})};
 $('lp').onkeydown=function(e){if(e.key==='Enter')$('lb').click()};
 $('crx').onclick=function(){$('cr').classList.remove('on')};
 A.acc=function(){if(!REMOTE){toast('Mode demo lokal tidak memakai login');return}api('logout').catch(function(){});TOK='';try{localStorage.removeItem('santri-tok'),sessionStorage.removeItem('santri-tok')}catch(e){}location.reload()};
-setInterval(function(){if(!REMOTE||!LOADED||document.hidden||SAV)return;api('load').then(function(r){if(!r.ok)return;if(r.role==='admin'){ACT=r.log||ACT;SEEN=r.seen||SEEN;renderLog();renderS()}else{applyLoad(r,false)}}).catch(function(){})},60000);
+setInterval(function(){if(!REMOTE||!LOADED||document.hidden||SAV)return;api('load',{light:1}).then(function(r){if(!r.ok)return;if(r.role==='admin'){ACT=r.log||ACT;SEEN=r.seen||SEEN;renderLog();renderS()}else{applyLoad(r,false)}}).catch(function(){})},60000);
 /* akun santri */
 function akunSec(x){var del='<button class="btn o" style="width:100%;color:#c24b4b;margin:6px 0 10px" data-act="sdel" data-a="'+x.id+'">Hapus santri</button>';
  if(!REMOTE)return sec('Akun Santri',kv('Status','Mode demo lokal')+'<div class="note">Login santri aktif setelah aplikasi dihubungkan ke Google Spreadsheet.</div>'+del);
@@ -802,7 +824,7 @@ A.eorg=function(a){var o=oo(a);form('Ubah Nama Organisasi',[{k:'n',l:'Nama organ
 A.dorg=function(a){var o=oo(a);form('Hapus organisasi "'+o.n+'" beserta '+o.m.length+' pengurusnya?',[],function(){DB.O=DB.O.filter(function(x){return x.id!=a});lg('Hapus organisasi '+o.n);R()},'Hapus')};
 function renderO(){var h='';DB.O.forEach(function(o){h+='<div class="card org'+(o.open?' on':'')+'"><button class="oh" data-act="otg" data-a="'+o.id+'"><div class="on1">'+o.id+'</div><div><b>'+esc(o.n)+'</b><small>'+o.m.length+' pengurus</small></div></button><div class="ol">';
  o.m.forEach(function(m){h+='<div class="pr"><div class="av">'+ini(m.n)+'</div><div class="gr" data-act="edm" data-a="'+o.id+'" data-b="'+m.id+'"><b>'+esc(m.n)+'</b><small>'+esc(m.j)+'</small><div class="mt">'+esc(m.k)+' · Kamar '+esc(m.r||'-')+'</div></div><button class="dl" data-act="dlm" data-a="'+o.id+'" data-b="'+m.id+'" aria-label="Hapus">🗑</button></div>'});
- h+='<button class="add" data-act="adm" data-a="'+o.id+'">+ Tambah pengurus (jabatan, nama, kelas, kamar)</button><div class="seg" style="padding:0 14px 12px;gap:8px"><button class="mini" data-act="eorg" data-a="'+o.id+'">Ubah nama organisasi</button><button class="mini" style="color:#c24b4b;border-color:#c24b4b" data-act="dorg" data-a="'+o.id+'">Hapus organisasi</button></div></div></div>'});
+ h+='<button class="add" data-act="adm" data-a="'+o.id+'">+ Tambah pengurus</button><div class="seg" style="padding:0 14px 12px;gap:8px"><button class="mini" data-act="eorg" data-a="'+o.id+'">Ubah nama organisasi</button><button class="mini" style="color:#c24b4b;border-color:#c24b4b" data-act="dorg" data-a="'+o.id+'">Hapus organisasi</button></div></div></div>'});
  $('orgs').innerHTML=h||'<div class="note">Belum ada organisasi. Ketuk + Tambah organisasi.</div>';var e=$('onum');if(e)e.textContent=DB.O.length}
 var tabQ='';
 function tabRes(){var q=tabQ.trim().toLowerCase();if(!q)return '';var L=DB.S.filter(function(x){return x.n.toLowerCase().indexOf(q)>-1}).slice(0,8);return '<div class="card" style="padding:4px 12px;margin-bottom:10px">'+(L.length?L.map(function(x){return '<div class="mut" data-act="tpick" data-a="'+x.id+'" style="cursor:pointer"><div><b>'+esc(x.n)+'</b><small>'+esc(x.kl)+' · Kamar '+esc(x.km)+'</small></div><span>›</span></div>'}).join(''):'<div class="note">Tidak ada santri dengan nama itu.</div>')+'</div>'}
@@ -878,7 +900,7 @@ A.apeng=function(){if(!DB.O.length)DB.O.push({id:1,n:'Dewan Harian',open:true,m:
 fixDB();
 
 /* ===== v2026.11.5: dashboard, menu, login, desktop ===== */
-var MIN_SRV='2026.11.4';
+var MIN_SRV='2026.11.6',SHEET_URL='';
 function ic(n,c){return '<svg class="'+(c||'ic')+'"><use href="#i-'+n+'"/></svg>'}
 function isDark(){var r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)}
 function todayStats(){var t=0,h=0;DB.S.forEach(function(x){if(x.aktif===false)return;t++;var e=x.absen.filter(function(q){return q.d===today()})[0];if(e&&e.s==='Hadir')h++});return{tot:t,h:h}}
@@ -894,7 +916,7 @@ function renderHome(){var el=$('dash');if(!el)return;var isA=adm(),x=isA?null:sn
  var avt=(x&&x.foto)?'<img alt="" src="'+x.foto+'">':(isA?'<i class="lgm"></i>':esc(ini(x?x.n:'?'))),dark=isDark(),pct,title,big,cta,ctaTxt;
  if(isA){var st=todayStats();pct=st.tot?Math.round(st.h*100/st.tot):0;title='Absensi Hari Ini';big='<b>'+st.h+'</b> dari '+st.tot+' <span>Santri Hadir</span>';cta='data-go="abs"';ctaTxt='Isi Absen'}
  else{var n=x?Object.keys(hafSet(x)).length:0,eq=n/(6236/30),tj=(x&&x.tg&&x.tg.j)?x.tg.j:30;pct=Math.min(100,Math.round(eq*100/tj));title='Progres Hafalan Kamu';big='<b>'+eq.toFixed(1)+'</b> dari '+tj+' <span>Juz Selesai</span>';cta='data-act="gohaf"';ctaTxt='Lanjut Hafalan'}
- var head='<div class="dh"><div class="dtop"><div class="dav'+((!x||!x.foto)&&isA?' lw':'')+'" data-go="menu">'+avt+'</div><div class="dwho"><small class="hi">Halo,</small><b>'+esc(isA?'Admin':(x?x.n:name))+'</b><small>'+(isA?esc(DB.org||''):(x?esc(x.kl)+' · Kamar '+esc(x.km):''))+'</small></div><button class="tg" id="tgl" aria-label="Mode terang atau gelap"><span class="'+(dark?'':'on')+'"><svg><use href="#n-sun"/></svg></span><span class="'+(dark?'on':'')+'"><svg><use href="#n-moon"/></svg></span></button><button class="bl" data-go="act" aria-label="Pengumuman"><svg><use href="#n-bell"/></svg>'+((DB.N||[]).length?'<i></i>':'')+'</button></div></div>';
+ var head='<div class="dh"><div class="dtop"><div class="dav'+((!x||!x.foto)&&isA?' lw':'')+'" data-go="menu">'+avt+'</div><div class="dwho"><small class="hi">Halo,</small><b>'+esc(isA?'Admin SAHIFA':(x?x.n:name))+'</b><small>'+(isA?esc(DB.org||''):(x?esc(x.kl)+' · Kamar '+esc(x.km):''))+'</small></div><button class="tg" id="tgl" aria-label="Mode terang atau gelap"><span class="'+(dark?'':'on')+'"><svg><use href="#n-sun"/></svg></span><span class="'+(dark?'on':'')+'"><svg><use href="#n-moon"/></svg></span></button><button class="bl" data-go="act" aria-label="Pengumuman"><svg><use href="#n-bell"/></svg>'+((DB.N||[]).length?'<i></i>':'')+'</button></div></div>';
  var pc='<div class="pc dc2"><div class="dts"><svg><use href="#i-clock"/></svg>Waktu sekarang</div><div class="dtm" id="clk">--:--:--</div><div class="ddt"><div class="dpill"><small>Hijriyah</small><b id="hj">-</b></div><div class="dpill"><small>Masehi</small><b id="ms">-</b></div></div><div class="pry" id="pry"></div></div>';
  var pages=menuPages(),mg='<div class="mg">'+pages.map(function(p,pi){return '<div class="mp">'+p.map(function(m,i){return tileHtml(m,pi===0&&i===0)}).join('')+'</div>'}).join('')+'</div><div class="dots">'+pages.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>'}).join('')+'</div>';
  var katT,katGo,kat='';
@@ -911,7 +933,7 @@ function dsi(m,v){var on=(m.go&&m.go===v)||(m.act==='gopro'&&v==='pro')||(m.act=
 function renderSide(){var el=$('dside');if(!el)return;var cur=document.querySelector('.view.on'),v=cur?cur.id.slice(2):'home',x=adm()?null:sn(me);
  el.innerHTML='<div class="dsb"><div class="logo lw"><i class="lgm"></i></div><div><b>SAHIFA</b><small>'+esc(DB.org||'Pesantren Digital')+'</small></div></div>'+dsi({t:'Beranda',raw:'<svg class="ic" style="color:var(--ac)"><use href="#n-home"/></svg>',go:'home'},v)+menuAll().map(function(m){return dsi(m,v)}).join('')+dsi({t:'Lainnya',i:'grid',go:'menu'},v)+
  '<div class="dsf"><div class="dsu"><div class="dav'+((x&&x.foto)||!adm()?'':' lw')+'">'+((x&&x.foto)?'<img alt="" src="'+x.foto+'">':(adm()?'<i class="lgm"></i>':esc(ini(x?x.n:'?'))))+'</div><div><b>'+esc(who())+'</b><small>'+(adm()?'Admin':'Santri')+'</small></div></div><button class="dsi" id="dsth"><span class="di" style="font-size:22px;display:grid;place-items:center">🌓</span>Mode gelap</button><button class="dsi" data-act="acc"><span class="di" style="font-size:22px;display:grid;place-items:center">🚪</span>'+(REMOTE?'Keluar':'Ganti akun')+'</button></div>';bindGo()}
-function renderMenuRows(){var el=$('mrows');if(!el)return;el.innerHTML=menuAll().map(function(m){return '<button class="mr" '+attrOf(m)+'><span class="mi2">'+ic(m.i)+'</span><b>'+esc(m.t)+'</b></button>'}).join('')+(adm()?'':'<button class="mr" data-act="wadm"><span class="mi2">'+ic('chat')+'</span><b>Hubungi Admin (WhatsApp)</b></button>')+'<button class="mr" data-act="kota"><span class="mi2" style="font-size:28px;display:grid;place-items:center">🕌</span><b>Lokasi waktu sholat: '+kotaNow()+'</b></button><button class="mr" id="mrth"><span class="mi2" style="font-size:28px;display:grid;place-items:center">🌓</span><b>Mode gelap</b></button><button class="mr" data-act="acc"><span class="mi2" style="font-size:28px;display:grid;place-items:center">🚪</span><b>'+(REMOTE?'Keluar':'Ganti akun')+'</b></button>';bindGo()}
+function renderMenuRows(){var el=$('mrows');if(!el)return;el.innerHTML=menuAll().map(function(m){return '<button class="mr" '+attrOf(m)+'><span class="mi2">'+ic(m.i)+'</span><b>'+esc(m.t)+'</b></button>'}).join('')+(adm()?'':'<button class="mr" data-act="wadm"><span class="mi2">'+ic('chat')+'</span><b>Hubungi Admin (WhatsApp)</b></button>')+(adm()&&REMOTE?'<button class="mr" data-act="sheet"><span class="mi2" style="font-size:28px;display:grid;place-items:center">📊</span><b>Buka Google Spreadsheet</b></button><button class="mr" data-act="syn"><span class="mi2" style="font-size:28px;display:grid;place-items:center">⟳</span><b>Sinkron dari Spreadsheet</b></button>':'')+'<button class="mr" data-act="kota"><span class="mi2" style="font-size:28px;display:grid;place-items:center">🕌</span><b>Lokasi waktu sholat: '+kotaNow()+'</b></button><button class="mr" id="mrth"><span class="mi2" style="font-size:28px;display:grid;place-items:center">🌓</span><b>Mode gelap</b></button><button class="mr" data-act="acc"><span class="mi2" style="font-size:28px;display:grid;place-items:center">🚪</span><b>'+(REMOTE?'Keluar':'Ganti akun')+'</b></button>';bindGo()}
 document.addEventListener('click',function(e){if(e.target.closest('#tgl,#mrth,#dsth')){$('theme').click();renderHome();renderSide();var m=$('lmoon');if(m)m.textContent=isDark()?'☀️':'🌙'}});
 var _ra2=renderAll;renderAll=function(){_ra2();try{renderHome();renderSide();renderMenuRows();catLbl()}catch(e){console.error('ui',e)}};
 var _go2=go;go=function(v){_go2(v);document.body.classList.toggle('onhome',v==='home');document.querySelectorAll('#bn2 [data-nv]').forEach(function(b){b.classList.toggle('on',b.dataset.nv===v||(v==='pro'&&b.dataset.nv==='menu'))});document.querySelectorAll('#bn2 [data-cat]').forEach(function(b){b.classList.toggle('on',(b.dataset.cat==='belajar'?['pus','qur','mat','rap']:['san','abs','tab','org','act','log','gd']).indexOf(v)>-1)});document.querySelectorAll('#dside .dsi[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v&&v!=='')})};
@@ -924,9 +946,9 @@ A.kls=function(k){absK=k;go('abs')};
 A.fgo=function(f){curFan=f;go('pus')};
 A.gohaf=function(){proOpen.Hafalan=true;proOpen.Progres=true;go('pro')};
 function waAdmin(t){var n=waNum(window.SANTRI_ADMIN_WA||'');if(!n){toast('Nomor WhatsApp admin belum diatur di config.js');return}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank')}
-A.wadm=function(){var x=sn(me);waAdmin("Assalamu'alaikum admin, saya "+(x?x.n:'santri')+". Mohon bantuannya terkait Aplikasi Santri.")};
-$('lnew').onclick=function(){waAdmin("Assalamu'alaikum admin, saya belum punya akun Aplikasi Santri. Mohon dibuatkan akun.\nNama lengkap: \nKelas: \nKamar: ")};
-$('lforgot').onclick=function(){waAdmin("Assalamu'alaikum admin, saya lupa kata sandi Aplikasi Santri.\nUsername: "+($('lu').value.trim()||'-')+"\nMohon direset. Terima kasih.")};
+A.wadm=function(){var x=sn(me);waAdmin("Assalamu'alaikum admin, saya "+(x?x.n:'santri')+". Mohon bantuannya terkait SAHIFA.")};
+$('lnew').onclick=function(){waAdmin("Assalamu'alaikum admin, saya belum punya akun SAHIFA. Mohon dibuatkan akun.\nNama lengkap: \nKelas: \nKamar: ")};
+$('lforgot').onclick=function(){waAdmin("Assalamu'alaikum admin, saya lupa kata sandi SAHIFA.\nUsername: "+($('lu').value.trim()||'-')+"\nMohon direset. Terima kasih.")};
 $('lmoon').onclick=function(){$('theme').click();$('lmoon').textContent=isDark()?'☀️':'🌙'};
 $('leye').onclick=function(){var p=$('lp');p.type=p.type==='password'?'text':'password'};
 $('lmoon').textContent=isDark()?'☀️':'🌙';
@@ -964,6 +986,13 @@ function tick(){var n=new Date(),e=$('clk');if(e)e.textContent=pad2(n.getHours()
   var mc=Math.ceil(ms/60000),t=ms<60000?'kurang dari 1 menit lagi':(mc>=60?'kurang '+Math.floor(mc/60)+' jam'+(mc%60?' '+(mc%60)+' menit':'')+' lagi':'kurang '+mc+' menit lagi'),pm=$('pmt');if(pm)pm.textContent=t;
   var pg=$('ppg');if(pg)pg.style.width=Math.max(0,Math.min(100,(Date.now()-NP.prev)*100/Math.max(1,NP.at-NP.prev)))+'%';var py=$('pry');if(py)py.classList.toggle('soon',ms<=15*60000)}}}
 A.kota=function(){form('Lokasi Waktu Sholat',[{k:'k',l:'Kota (dipakai untuk menghitung waktu sholat di perangkat ini)',o:Object.keys(KOTA)}],function(r){try{localStorage.setItem('santri-kota',r.k)}catch(e){}renderPray();tick();renderMenuRows();toast('Lokasi waktu sholat: '+r.k)},'Simpan',{k:kotaNow()})};
+
+/* ===== v2026.11.9: sinkron dua arah dengan Google Spreadsheet ===== */
+function syncMsg(i){if(!i||!i.tables||!i.tables.length)return 'Tidak ada perubahan di Spreadsheet';var m='Sinkron dari Spreadsheet: '+i.tables.join(', ');if(i.tambah)m+=' · +'+i.tambah+' santri';if(i.hapus)m+=' · −'+i.hapus+' santri';if(i.akun)m+=' · '+i.akun+' akun';if(i.peringatan&&i.peringatan.length)m+=' · '+i.peringatan.length+' baris dilewati';return m}
+A.syn=function(){if(!REMOTE){toast('Tersedia setelah aplikasi terhubung ke Google Spreadsheet');return}clearTimeout(stm);toast('Mengambil perubahan dari Spreadsheet...');
+ api('sync').then(function(r){if(!r.ok){toast(r.err||'Gagal sinkron');return}if(r.sheetUrl)SHEET_URL=r.sheetUrl;if(r.db){DB=r.db;fixDB();renderAll()}toast(syncMsg(r.sync));if(r.sync&&r.sync.peringatan&&r.sync.peringatan.length)setTimeout(function(){alertLines(r.sync.peringatan)},2600)}).catch(function(){toast(NETERR)})};
+function alertLines(L){form('Baris yang dilewati ('+L.length+')',[],function(){},'Mengerti');$('ff').innerHTML='<div style="font-size:12.5px;line-height:1.6;color:var(--soft);max-height:46vh;overflow:auto">'+L.slice(0,40).map(function(x){return '• '+esc(x)}).join('<br>')+(L.length>40?'<br>... dan '+(L.length-40)+' lainnya':'')+'</div>'}
+A.sheet=function(){if(SHEET_URL)window.open(SHEET_URL,'_blank');else toast('Alamat Spreadsheet belum diterima. Ketuk Sinkron dulu.')};
 
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
 renderQ();renderAll();setVer();
