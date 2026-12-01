@@ -8,7 +8,7 @@
 var ADMIN_USER = 'admin';
 var ADMIN_PASS = '88347931';
 var SESI_HARI = 30;           // lama login tetap aktif (hari)
-var SERVER_VER = '2026.11.6'; // jangan diubah; dipakai aplikasi untuk memeriksa versi
+var SERVER_VER = '2026.11.7'; // jangan diubah; dipakai aplikasi untuk memeriksa versi
 
 /* ---------- Pintu masuk ---------- */
 function doGet() { return out({ ok: true, info: 'API Aplikasi Santri aktif' }); }
@@ -43,6 +43,7 @@ function route(q) {
     case 'load':
       if (s.role === 'admin') {
         var info = { tables: [] };
+        if (db.S) annotateAkun(db);
         if (db.S && !q.light) {
           info = syncSheets(db);
           if (info.tables.length || !hasBaseline()) { writeDB(db); mirror(db); }
@@ -63,6 +64,7 @@ function route(q) {
       if (!db.S) return { ok: true, db: null, sync: { tables: [] }, sheetUrl: ss().getUrl() };
       var info3 = syncSheets(db);
       writeDB(db); mirror(db);
+      annotateAkun(db);
       return { ok: true, db: db, sync: info3, sheetUrl: ss().getUrl() };
     case 'mkak': var r = mkOne(q.sid, q.name); return { ok: true, username: r.username, password: r.password };
     case 'mkall': return { ok: true, list: mkAll(q.list || []) };
@@ -151,6 +153,10 @@ function akunMap() {
   var m = {};
   akunRows().forEach(function (r) { m[String(r[3])] = { un: String(r[0]), pw: String(r[6] == null ? '' : r[6]) }; });
   return m;
+}
+function annotateAkun(db) {
+  var AK = akunMap();
+  (db.S || []).forEach(function (x) { var a = AK[String(x.id)]; x.un = a ? a.un : ''; });
 }
 function mkOne(sid, name, un, pw) {
   var s = sheet('Akun', true), rows = akunRows(), salt = rid();
