@@ -332,6 +332,34 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #boot{background:linear-gradient(160deg,#0b1430,#101c3d);color:#9db0da}}
 [data-act=fback],[data-act=frn],[data-act=fdl]{white-space:nowrap;width:auto;flex:none;padding:9px 14px;font-size:13px}
 .bn2{width:100%;max-width:100vw}
+
+/* v2026.11.11: Data Santri */
+.shero{background:linear-gradient(135deg,#1e40af,#2563eb 55%,#38bdf8);color:#fff;border-radius:24px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:0 18px 34px -16px rgba(37,99,235,.7);position:relative;overflow:hidden}
+.shero:after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.sh-t{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.sh-t small{display:block;opacity:.88;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sh-t b{font-size:36px;font-weight:800;line-height:1.1;margin-right:7px}.sh-t span{font-size:13px;opacity:.92}
+.sh-ic{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:23px}
+.sh-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px;position:relative;z-index:1}
+.sh-st>div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:8px 6px;text-align:center}.sh-st b{display:block;font-size:19px;font-weight:800}.sh-st small{font-size:10.5px;opacity:.92}
+.stool{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}.sfind{position:relative}.sfi{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.55;pointer-events:none}
+.sfind .srch{margin:0;padding-left:42px;border-radius:99px;height:48px;box-shadow:var(--sh)}
+.srow{display:grid;grid-template-columns:1.25fr 1fr;gap:9px}.srow .btn{height:46px;padding:0 12px;white-space:nowrap}.srow .btn:not(.o){box-shadow:0 14px 24px -14px rgba(37,99,235,.8)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chp{flex:none;padding:8px 14px;border-radius:99px;background:var(--sf);border:1px solid var(--bd);font-size:12.5px;font-weight:700;color:var(--soft);white-space:nowrap}
+.chp.on{background:linear-gradient(135deg,#3b8bff,#1d5be0);color:#fff;border-color:transparent;box-shadow:0 10px 18px -10px rgba(37,99,235,.8)}
+.sc2{display:flex;align-items:center;gap:12px;padding:13px 13px 13px 16px;margin-bottom:10px;background:var(--sf);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.sc2:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--ac)}.sc2.off:before{background:var(--mute)}.sc2.off{opacity:.8}
+.sc2 .av{width:50px;height:50px;border-radius:17px;font-size:15px;box-shadow:0 10px 18px -10px rgba(37,99,235,.75)}
+.sc2 .gr{flex:1;min-width:0;cursor:pointer}
+.sn2{font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.sch span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.35}.c1{background:var(--acs);color:var(--ac)}.c2{background:rgba(120,140,180,.15);color:var(--soft)}
+.ss2{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--mute)}.dot{width:7px;height:7px;border-radius:50%;background:var(--mute);display:inline-block;flex:none}.dot.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}.dot.no{background:#f59e0b}
+.sr2{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}
+.arow{display:grid;gap:10px;margin-top:8px}.act2{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:19px;background:var(--sf);border:1px solid var(--bd);box-shadow:var(--sh);text-align:left;width:100%;color:var(--tx)}
+.act2 .ai2{width:44px;height:44px;border-radius:15px;background:var(--acs);display:grid;place-items:center;font-size:21px;flex:none}.act2 b{display:block;font-size:14px}.act2 small{display:block;color:var(--soft);font-size:11.5px;margin-top:1px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px;border-radius:20px;background:var(--sf);border:1px solid var(--bd);margin-bottom:10px;box-shadow:var(--sh);color:var(--tx)}
+.opt .oi{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:23px;flex:none;background:var(--acs)}.opt b{display:block;font-size:15px}.opt small{display:block;font-size:12px;color:var(--soft);line-height:1.4;margin-top:2px}.opt .ch{margin-left:auto;font-size:22px;opacity:.4;flex:none}
+@media(min-width:900px){.sc2{max-width:760px}.arow{max-width:760px;grid-template-columns:1fr 1fr}.shero,.stool,.chips{max-width:760px}}
 </style></head>
 <body class="onhome">
 <script>(function(){var a=window.SANTRI_API||"";if(/^https:\/\//.test(a)){document.documentElement.className+=" rm";setTimeout(function(){document.documentElement.classList.add("ready")},15000)}})()</script>
@@ -401,8 +429,16 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 <section class="view" id="v-mat"><button class="btn" style="width:100%;margin-bottom:12px" data-act="gdl" data-a="M">+ Tambah dari Google Drive</button><input type="file" id="fiM" accept=".doc,.docx,.pdf" multiple hidden><div class="dg" id="dM"></div></section>
 <section class="view" id="v-pus"><button class="btn adm" style="width:100%;margin-bottom:10px" data-act="ubm">⬆ Upload Berkas ▾</button><input type="file" id="fiK" accept=".pdf,application/pdf" multiple hidden><div id="upg" style="font-size:12px;color:var(--soft);line-height:1.6;margin-bottom:8px"></div><input type="file" id="fiP" accept=".pdf" multiple hidden><input class="srch" id="ps" placeholder="Cari kitab..."><div id="fnav"></div><div class="dg" id="dP"></div></section>
 
-<section class="view" id="v-san"><div class="card adm" style="padding:12px 14px;margin-bottom:12px"><b style="font-size:13.5px">Edit lewat Google Spreadsheet</b><p style="margin:4px 0 9px;font-size:12px;color:var(--soft);line-height:1.5">Tambah, ubah, atau hapus baris di tab <b>Santri</b> pada Spreadsheet (kosongkan kolom ID untuk santri baru). Kolom <b>Akun</b>: isi <b>Buat</b>, <b>Reset</b>, atau <b>Hapus</b> untuk mengatur akun login. Lalu ketuk Sinkron.</p><div class="seg" style="gap:8px"><button class="btn" style="flex:1" data-act="syn">⟳ Sinkron</button><button class="btn o" style="flex:1" data-act="sheet">Buka Spreadsheet</button></div></div><div class="up" data-up="xi"><div style="font-size:26px">📊</div><b>Unggah data santri (Excel)</b><div style="font-size:11.5px;color:var(--soft);margin-top:4px">Kolom: Nama, Tempat Tanggal Lahir, Alamat, Kelas, Kamar, No. WhatsApp</div></div><input type="file" id="xi" accept=".xlsx,.xls,.csv" hidden>
-<div class="seg" style="margin-bottom:10px"><input class="srch" id="ss" placeholder="Cari santri..." style="margin:0;flex:1;margin-right:8px"><button class="btn" data-act="sad">+ Santri</button><button class="btn o" data-act="sx" style="margin-left:6px">⬇ Excel</button></div><div id="sl"></div><button class="add adm" data-act="mkall">🔑 Buat akun semua santri (unduh Excel)</button></section>
+<section class="view" id="v-san">
+<div class="shero"><div class="sh-t"><div><small>Data Santri</small><div><b id="shN">0</b><span>santri terdaftar</span></div></div><div class="sh-ic">👥</div></div>
+<div class="sh-st"><div><b id="shA">0</b><small>Aktif</small></div><div><b id="shO">0</b><small>Nonaktif</small></div><div><b id="shK">0</b><small id="shKl">Punya akun</small></div></div></div>
+<div class="stool"><div class="sfind"><span class="sfi">🔍</span><input class="srch" id="ss" placeholder="Cari nama, kelas, atau kamar..."></div>
+<div class="srow"><button class="btn" data-act="addm">＋ Tambah Santri</button><button class="btn o" data-act="syn">⟳ Sinkron</button></div></div>
+<div class="chips" id="schips"></div>
+<div id="sl"></div>
+<div class="arow adm"><button class="act2" data-act="mkall"><span class="ai2">🔑</span><div><b>Buat akun semua santri</b><small>Unduh daftar username dan sandi (Excel)</small></div></button><button class="act2" data-act="sx"><span class="ai2">📥</span><div><b>Unduh data santri</b><small>Simpan salinan dalam format Excel</small></div></button></div>
+<input type="file" id="xi" accept=".xlsx,.xls,.csv" hidden>
+</section>
 <section class="view" id="v-abs"><div id="ab"></div></section>
 <section class="view" id="v-rap"><div id="rp"></div></section>
 <section class="view" id="v-gd"><div class="hd"><h2>Panduan Akun Santri</h2><p>Cara membuat dan memantau akun</p></div><div class="card" style="padding:16px;line-height:1.75;font-size:13px"><b>Membuat akun</b><ol style="padding-left:18px;margin:6px 0 14px"><li>Tambah santri di <b>Data Santri</b> (manual atau unggah Excel).</li><li>Buka profil santri, ketuk <b>Buat akun</b>. Username dan kata sandi muncul sekali. Kirim lewat WhatsApp.</li><li>Untuk banyak santri sekaligus, ketuk <b>Buat akun semua santri</b>. Daftar username dan kata sandi diunduh sebagai Excel.</li></ol><b>Memantau</b><ul style="padding-left:18px;margin:6px 0 14px"><li>Menu <b>Aktivitas</b> mencatat setiap login dan menu yang dibuka santri. Bisa difilter per santri.</li><li>Di <b>Data Santri</b> tampil kapan tiap santri terakhir aktif.</li><li>Saklar di Data Santri menonaktifkan akun. Santri langsung tidak bisa masuk.</li></ul><b>Lupa kata sandi</b><ul style="padding-left:18px;margin:6px 0 0"><li>Buka profil santri, ketuk <b>Reset kata sandi</b>. Kata sandi baru muncul sekali.</li></ul></div></section>
@@ -421,6 +457,11 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 <div class="md" id="am"><div class="sheet"><h4>Masuk sebagai</h4><div id="am1"></div></div></div>
 <div class="vm" id="vm"><div class="vh"><button class="ib" id="vx">✕</button><b id="vt"></b><button class="btn" id="vd">Unduh</button></div><div id="vb" style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0"></div></div>
 <input type="file" id="fotoIn" accept="image/*" hidden>
+<div class="md" id="addm"><div class="sheet"><h4 style="margin:0 0 3px;font-size:18px">Tambah Santri</h4><p style="margin:0 0 14px;font-size:12.5px;color:var(--soft)">Pilih cara memasukkan data santri</p>
+<button class="opt" data-act="sad" data-x="1"><span class="oi">✍️</span><div><b>Manual di aplikasi</b><small>Isi satu per satu lewat formulir</small></div><span class="ch">›</span></button>
+<button class="opt" data-act="sopen" data-x="1"><span class="oi">📊</span><div><b>Melalui Spreadsheet</b><small>Isi banyak santri di tab Santri (kosongkan kolom ID), lalu kembali dan ketuk Sinkron</small></div><span class="ch">›</span></button>
+<button class="opt" data-act="sxi" data-x="1"><span class="oi">📥</span><div><b>Melalui Excel</b><small>Unggah berkas .xlsx atau .csv dengan kolom Nama, Tempat Tanggal Lahir, Alamat, Kelas, Kamar, No. WhatsApp</small></div><span class="ch">›</span></button>
+<button class="btn o" data-x="1" style="width:100%;margin-top:4px">Batal</button></div></div>
 <div class="md" id="cat"><div class="sheet"><h4 id="catT"></h4><div class="cg" id="catG"></div><button class="btn o" id="catx" style="width:100%">Tutup</button></div></div>
 <div class="md" id="qa"><div class="sheet"><h4>Aksi Cepat</h4><div id="qal"></div><button class="btn o" id="qax" style="width:100%;margin-top:4px">Tutup</button></div></div>
 <div class="md" id="ub"><div class="sheet"><h4>Upload Berkas</h4><label class="lb">Simpan ke folder (fan kitab)</label><select id="ubf"></select><label class="lb" style="margin-top:6px">Pilih cara upload</label>
@@ -532,7 +573,19 @@ function renderO(){var h='';DB.O.forEach(function(o){h+='<div class="card org'+(
  h+='<button class="add" data-act="adm" data-a="'+o.id+'">+ Tambah pengurus</button></div></div>'});$('orgs').innerHTML=h}
 function renderF(k,el){var f=($('ps').value||'').toLowerCase(),L=DB[k].filter(function(d){return k!=='P'||!f||d.n.toLowerCase().indexOf(f)>-1});
  $(el).innerHTML=L.length?L.map(function(d){return '<div class="card dc"><div class="t '+(d.t==='doc'?'w':'')+'">'+(d.t==='doc'?'WORD':'PDF')+'</div><b>'+esc(d.n)+'</b><small>'+d.z+' · '+d.d+'</small><div class="ac2"><button data-act="fv" data-a="'+k+'" data-b="'+d.id+'">👁</button><button data-act="fd" data-a="'+k+'" data-b="'+d.id+'">⬇</button>'+(adm()?'<button data-act="ff" data-a="'+k+'" data-b="'+d.id+'">🗑</button>':'')+'</div></div>'}).join(''):'<div class="note" style="grid-column:1/-1">Belum ada file.</div>'}
-function renderS(){var f=($('ss').value||'').toLowerCase(),h='';DB.S.forEach(function(s){if(f&&s.n.toLowerCase().indexOf(f)<0)return;h+='<div class="card pr" style="margin-bottom:8px">'+avh(s)+'<div class="gr" data-act="sop" data-a="'+s.id+'"><b>'+esc(s.n)+'</b><small>'+esc(s.kl)+' · Kamar '+esc(s.km)+(REMOTE?seenTxt(s):'')+'</small></div><span class="bd'+(s.aktif?'':' off')+'">'+(s.aktif?'Aktif':'Nonaktif')+'</span><button class="sw'+(s.aktif?' on':'')+'" data-act="stg" data-a="'+s.id+'" aria-label="Aktif/nonaktif"></button></div>'});$('sl').innerHTML=h||'<div class="note">Belum ada data santri.</div>'}
+var sfil='all';
+function renderS(){
+ var f=($('ss').value||'').toLowerCase().trim(),S=DB.S,h='',tot=S.length,fl=sfil||'all',ak=S.filter(function(x){return x.aktif}).length,ac=S.filter(function(x){return x.un}).length,kl=[];
+ $('shN').textContent=tot;$('shA').textContent=ak;$('shO').textContent=tot-ak;
+ if(REMOTE){$('shK').textContent=ac;$('shKl').textContent='Punya akun'}else{S.forEach(function(x){if(x.kl&&kl.indexOf(x.kl)<0)kl.push(x.kl)});$('shK').textContent=kl.length;$('shKl').textContent='Kelas'}
+ kl=[];S.forEach(function(x){if(x.kl&&kl.indexOf(x.kl)<0)kl.push(x.kl)});kl.sort();
+ $('schips').innerHTML=[['all','Semua ('+tot+')'],['aktif','Aktif ('+ak+')'],['off','Nonaktif ('+(tot-ak)+')']].concat(kl.slice(0,14).map(function(k){return ['kl:'+k,k+' ('+S.filter(function(x){return x.kl===k}).length+')']})).map(function(c){return '<button class="chp'+(fl===c[0]?' on':'')+'" data-act="sfil" data-a="'+esc(c[0])+'">'+esc(c[1])+'</button>'}).join('');
+ S.forEach(function(s){
+  if(f&&(s.n+' '+s.kl+' '+s.km).toLowerCase().indexOf(f)<0)return;
+  if(fl==='aktif'&&!s.aktif)return;if(fl==='off'&&s.aktif)return;if(fl.indexOf('kl:')===0&&s.kl!==fl.slice(3))return;
+  var seen=seenTxt(s).replace(/^ · /,'');
+  h+='<div class="sc2'+(s.aktif?'':' off')+'">'+avh(s)+'<div class="gr" data-act="sop" data-a="'+s.id+'"><b class="sn2">'+esc(s.n)+'</b><div class="sch"><span class="c1">'+esc(s.kl)+'</span><span class="c2">Kamar '+esc(s.km)+'</span></div>'+(REMOTE?'<small class="ss2"><i class="dot'+(s.un?(SEEN[s.n]?' on':''):' no')+'"></i>'+esc(seen)+'</small>':'')+'</div><div class="sr2"><span class="bd'+(s.aktif?'':' off')+'">'+(s.aktif?'Aktif':'Nonaktif')+'</span><button class="sw'+(s.aktif?' on':'')+'" data-act="stg" data-a="'+s.id+'" aria-label="Aktif/nonaktif"></button></div></div>'});
+ $('sl').innerHTML=h||'<div class="note">'+(tot?'Tidak ada santri yang cocok.':'Belum ada data santri. Ketuk <b>Tambah Santri</b> untuk memulai.')+'</div>'}
 function saldo(s){var a=0;s.tab.forEach(function(x){a+=x.j==='Pemasukan'?x.n:-x.n});return a}
 function mutasi(s,n){var L=s.tab.slice().sort(function(a,b){return new Date(b.t)-new Date(a.t)});if(n)L=L.slice(0,n);return L.length?L.map(function(x){var i=x.j==='Pemasukan';return '<div class="mut"><div><b>'+esc(x.k)+'</b><small>'+fdt(x.t)+'</small></div><b class="'+(i?'in':'out')+'">'+(i?'+':'−')+rp(x.n)+'</b></div>'}).join(''):'<div class="note">Belum ada transaksi.</div>'}
 function renderTab(){var id=adm()?(tsel||(DB.S[0]||{}).id):me,s=sn(id);if(!s){$('tb').innerHTML='<div class="note">Belum ada santri.</div>';return}tsel=s.id;
@@ -740,7 +793,7 @@ var API=(window.SANTRI_API&&/^https:\/\//.test(window.SANTRI_API))?window.SANTRI
 try{TOK=localStorage.getItem('santri-tok')||sessionStorage.getItem('santri-tok')||''}catch(e){}
 function ensureK(){}
 function api(a,d){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a:a,tok:TOK},d||{}))}).then(function(r){return r.json()})}
-var APP_VER='2026.11.10',SRV='';
+var APP_VER='2026.11.11',SRV='';
 function setVer(){var e=$('ver');if(e)e.textContent='Versi aplikasi '+APP_VER+(REMOTE?' · versi server '+(SRV||'lama (perbarui Code.gs)'):'')}
 function setSync(t){var e=$('syn');if(e)e.textContent=t}
 function save(){if(!REMOTE){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}return}if(me!=='admin'||!LOADED)return;clearTimeout(stm);SAV=true;setSync('Menyimpan...');
@@ -900,7 +953,7 @@ A.apeng=function(){if(!DB.O.length)DB.O.push({id:1,n:'Dewan Harian',open:true,m:
 fixDB();
 
 /* ===== v2026.11.5: dashboard, menu, login, desktop ===== */
-var MIN_SRV='2026.11.6',SHEET_URL='';
+var MIN_SRV='2026.11.7',SHEET_URL='';
 function ic(n,c){return '<svg class="'+(c||'ic')+'"><use href="#i-'+n+'"/></svg>'}
 function isDark(){var r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)}
 function todayStats(){var t=0,h=0;DB.S.forEach(function(x){if(x.aktif===false)return;t++;var e=x.absen.filter(function(q){return q.d===today()})[0];if(e&&e.s==='Hadir')h++});return{tot:t,h:h}}
@@ -993,6 +1046,15 @@ A.syn=function(){if(!REMOTE){toast('Tersedia setelah aplikasi terhubung ke Googl
  api('sync').then(function(r){if(!r.ok){toast(r.err||'Gagal sinkron');return}if(r.sheetUrl)SHEET_URL=r.sheetUrl;if(r.db){DB=r.db;fixDB();renderAll()}toast(syncMsg(r.sync));if(r.sync&&r.sync.peringatan&&r.sync.peringatan.length)setTimeout(function(){alertLines(r.sync.peringatan)},2600)}).catch(function(){toast(NETERR)})};
 function alertLines(L){form('Baris yang dilewati ('+L.length+')',[],function(){},'Mengerti');$('ff').innerHTML='<div style="font-size:12.5px;line-height:1.6;color:var(--soft);max-height:46vh;overflow:auto">'+L.slice(0,40).map(function(x){return '• '+esc(x)}).join('<br>')+(L.length>40?'<br>... dan '+(L.length-40)+' lainnya':'')+'</div>'}
 A.sheet=function(){if(SHEET_URL)window.open(SHEET_URL,'_blank');else toast('Alamat Spreadsheet belum diterima. Ketuk Sinkron dulu.')};
+
+/* ===== v2026.11.11: Data Santri baru ===== */
+A.addm=function(){$('addm').classList.add('on')};
+A.sopen=function(){if(!REMOTE){toast('Tersedia setelah aplikasi terhubung ke Google Spreadsheet');return}
+ if(SHEET_URL){window.open(SHEET_URL,'_blank');toast('Isi tab Santri, lalu kembali ke sini dan ketuk Sinkron')}
+ else{toast('Mengambil alamat Spreadsheet...');api('sync').then(function(r){if(r.sheetUrl){SHEET_URL=r.sheetUrl;if(r.db){DB=r.db;fixDB();renderAll()}window.open(SHEET_URL,'_blank')}else toast(r.err||'Gagal mengambil alamat Spreadsheet')}).catch(function(){toast(NETERR)})}};
+A.sxi=function(){$('xi').click()};
+A.sfil=function(a){sfil=a||'all';renderS()};
+$('addm').addEventListener('click',function(e){if(e.target===this||e.target.closest('[data-x]'))this.classList.remove('on')});
 
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
 renderQ();renderAll();setVer();
