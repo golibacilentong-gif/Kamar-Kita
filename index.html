@@ -360,6 +360,23 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px;border-radius:20px;background:var(--sf);border:1px solid var(--bd);margin-bottom:10px;box-shadow:var(--sh);color:var(--tx)}
 .opt .oi{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:23px;flex:none;background:var(--acs)}.opt b{display:block;font-size:15px}.opt small{display:block;font-size:12px;color:var(--soft);line-height:1.4;margin-top:2px}.opt .ch{margin-left:auto;font-size:22px;opacity:.4;flex:none}
 @media(min-width:900px){.sc2{max-width:760px}.arow{max-width:760px;grid-template-columns:1fr 1fr}.shero,.stool,.chips{max-width:760px}}
+
+/* v2026.11.12: formulir santri */
+.fsec{margin:16px 0 2px;font-size:11.5px;font-weight:800;color:var(--ac);text-transform:uppercase;letter-spacing:.07em}.fsec:first-child{margin-top:2px}
+.rq{color:#ef4444;font-style:normal;font-weight:800}.op{font-style:normal;color:var(--mute);font-weight:500;font-size:.9em}
+#ff .bad{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.16)!important}
+#ff select:disabled{opacity:.55}
+.dobw{display:flex;gap:8px;align-items:stretch}.dobw .dobi{flex:1;min-width:0}
+.dobp{position:relative;flex:none;width:52px;border-radius:14px;background:var(--acs);display:grid;place-items:center;font-size:21px;cursor:pointer;margin-bottom:10px}
+.dobp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
+.hint{display:block;font-size:11.5px;color:var(--soft);margin:-4px 2px 10px;line-height:1.45}.hint.ok{color:#16a34a;font-weight:600}.hint.er{color:#ef4444}
+#ff textarea{width:100%;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font:inherit;font-size:14px;resize:vertical}
+.c3{background:rgba(245,158,11,.18);color:#b45309}
+
+/* v2026.11.13 */
+.lbtn.busy{opacity:.9;cursor:wait}.lbtn.busy .ar svg{display:none}
+.lbtn.busy .ar:after{content:"";display:block;width:28px;height:28px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bsp .8s linear infinite}
+#lu:disabled,#lp:disabled{opacity:.75}
 </style></head>
 <body class="onhome">
 <script>(function(){var a=window.SANTRI_API||"";if(/^https:\/\//.test(a)){document.documentElement.className+=" rm";setTimeout(function(){document.documentElement.classList.add("ready")},15000)}})()</script>
@@ -460,7 +477,8 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 <div class="md" id="addm"><div class="sheet"><h4 style="margin:0 0 3px;font-size:18px">Tambah Santri</h4><p style="margin:0 0 14px;font-size:12.5px;color:var(--soft)">Pilih cara memasukkan data santri</p>
 <button class="opt" data-act="sad" data-x="1"><span class="oi">✍️</span><div><b>Manual di aplikasi</b><small>Isi satu per satu lewat formulir</small></div><span class="ch">›</span></button>
 <button class="opt" data-act="sopen" data-x="1"><span class="oi">📊</span><div><b>Melalui Spreadsheet</b><small>Isi banyak santri di tab Santri (kosongkan kolom ID), lalu kembali dan ketuk Sinkron</small></div><span class="ch">›</span></button>
-<button class="opt" data-act="sxi" data-x="1"><span class="oi">📥</span><div><b>Melalui Excel</b><small>Unggah berkas .xlsx atau .csv dengan kolom Nama, Tempat Tanggal Lahir, Alamat, Kelas, Kamar, No. WhatsApp</small></div><span class="ch">›</span></button>
+<button class="opt" data-act="sxi" data-x="1"><span class="oi">📥</span><div><b>Melalui Excel</b><small>Unggah berkas .xlsx atau .csv (kolom: Nama, Tempat Lahir, Tanggal Lahir, Alamat Lengkap, Kelurahan, Kecamatan, Kota/Kabupaten, Kelas, Pondok, Kamar, No. WhatsApp)</small></div><span class="ch">›</span></button>
+<button class="opt" data-act="xtpl" data-x="1"><span class="oi">📄</span><div><b>Unduh template Excel</b><small>Contoh berkas dengan kolom yang benar</small></div><span class="ch">›</span></button>
 <button class="btn o" data-x="1" style="width:100%;margin-top:4px">Batal</button></div></div>
 <div class="md" id="cat"><div class="sheet"><h4 id="catT"></h4><div class="cg" id="catG"></div><button class="btn o" id="catx" style="width:100%">Tutup</button></div></div>
 <div class="md" id="qa"><div class="sheet"><h4>Aksi Cepat</h4><div id="qal"></div><button class="btn o" id="qax" style="width:100%;margin-top:4px">Tutup</button></div></div>
@@ -578,13 +596,13 @@ function renderS(){
  var f=($('ss').value||'').toLowerCase().trim(),S=DB.S,h='',tot=S.length,fl=sfil||'all',ak=S.filter(function(x){return x.aktif}).length,ac=S.filter(function(x){return x.un}).length,kl=[];
  $('shN').textContent=tot;$('shA').textContent=ak;$('shO').textContent=tot-ak;
  if(REMOTE){$('shK').textContent=ac;$('shKl').textContent='Punya akun'}else{S.forEach(function(x){if(x.kl&&kl.indexOf(x.kl)<0)kl.push(x.kl)});$('shK').textContent=kl.length;$('shKl').textContent='Kelas'}
- kl=[];S.forEach(function(x){if(x.kl&&kl.indexOf(x.kl)<0)kl.push(x.kl)});kl.sort();
+ kl=[];S.forEach(function(x){if(x.kl&&kl.indexOf(x.kl)<0)kl.push(x.kl)});kl.sort(klCmp);
  $('schips').innerHTML=[['all','Semua ('+tot+')'],['aktif','Aktif ('+ak+')'],['off','Nonaktif ('+(tot-ak)+')']].concat(kl.slice(0,14).map(function(k){return ['kl:'+k,k+' ('+S.filter(function(x){return x.kl===k}).length+')']})).map(function(c){return '<button class="chp'+(fl===c[0]?' on':'')+'" data-act="sfil" data-a="'+esc(c[0])+'">'+esc(c[1])+'</button>'}).join('');
  S.forEach(function(s){
   if(f&&(s.n+' '+s.kl+' '+s.km).toLowerCase().indexOf(f)<0)return;
   if(fl==='aktif'&&!s.aktif)return;if(fl==='off'&&s.aktif)return;if(fl.indexOf('kl:')===0&&s.kl!==fl.slice(3))return;
   var seen=seenTxt(s).replace(/^ · /,'');
-  h+='<div class="sc2'+(s.aktif?'':' off')+'">'+avh(s)+'<div class="gr" data-act="sop" data-a="'+s.id+'"><b class="sn2">'+esc(s.n)+'</b><div class="sch"><span class="c1">'+esc(s.kl)+'</span><span class="c2">Kamar '+esc(s.km)+'</span></div>'+(REMOTE?'<small class="ss2"><i class="dot'+(s.un?(SEEN[s.n]?' on':''):' no')+'"></i>'+esc(seen)+'</small>':'')+'</div><div class="sr2"><span class="bd'+(s.aktif?'':' off')+'">'+(s.aktif?'Aktif':'Nonaktif')+'</span><button class="sw'+(s.aktif?' on':'')+'" data-act="stg" data-a="'+s.id+'" aria-label="Aktif/nonaktif"></button></div></div>'});
+  h+='<div class="sc2'+(s.aktif?'':' off')+'">'+avh(s)+'<div class="gr" data-act="sop" data-a="'+s.id+'"><b class="sn2">'+esc(s.n)+'</b><div class="sch"><span class="c1">'+esc(s.kl)+'</span><span class="c2">'+(s.pd?esc(s.pd)+' · ':'')+'Kamar '+esc(s.km)+'</span>'+(sIncomplete(s)?'<span class="c3">Belum lengkap</span>':'')+'</div>'+(REMOTE?'<small class="ss2"><i class="dot'+(s.un?(SEEN[s.n]?' on':''):' no')+'"></i>'+esc(seen)+'</small>':'')+'</div><div class="sr2"><span class="bd'+(s.aktif?'':' off')+'">'+(s.aktif?'Aktif':'Nonaktif')+'</span><button class="sw'+(s.aktif?' on':'')+'" data-act="stg" data-a="'+s.id+'" aria-label="Aktif/nonaktif"></button></div></div>'});
  $('sl').innerHTML=h||'<div class="note">'+(tot?'Tidak ada santri yang cocok.':'Belum ada data santri. Ketuk <b>Tambah Santri</b> untuk memulai.')+'</div>'}
 function saldo(s){var a=0;s.tab.forEach(function(x){a+=x.j==='Pemasukan'?x.n:-x.n});return a}
 function mutasi(s,n){var L=s.tab.slice().sort(function(a,b){return new Date(b.t)-new Date(a.t)});if(n)L=L.slice(0,n);return L.length?L.map(function(x){var i=x.j==='Pemasukan';return '<div class="mut"><div><b>'+esc(x.k)+'</b><small>'+fdt(x.t)+'</small></div><b class="'+(i?'in':'out')+'">'+(i?'+':'−')+rp(x.n)+'</b></div>'}).join(''):'<div class="note">Belum ada transaksi.</div>'}
@@ -598,7 +616,7 @@ function akunSec(s){var k=KK[s.id]||'-',t="Assalamu'alaikum "+s.n+". Akun SAHIFA
 function renderPro(){var s=sn(adm()?viewS:me);if(!s){$('pr').innerHTML='';return}var c={Hadir:0,Izin:0,Sakit:0,Alpa:0};s.absen.forEach(function(x){c[x.s]=(c[x.s]||0)+1});
  $('pr').innerHTML='<div class="hd">'+(adm()?hdrAv(s):avh(s,'big'))+'<h2>'+esc(s.n)+'</h2><p>'+esc(s.kl)+' · Kamar '+esc(s.km)+' · '+(s.aktif?'Akun aktif':'Akun nonaktif')+'</p></div>'+
  (adm()?'<div class="seg" style="gap:8px;margin-bottom:6px"><button class="btn o" style="flex:1" data-act="sed">✎ Edit biodata</button><button class="btn o" style="flex:1" data-act="stg" data-a="'+s.id+'">'+(s.aktif?'Nonaktifkan':'Aktifkan')+'</button></div>':'')+
- (adm()?akunSec(s):'')+sec('Biografi',fotoRow(s)+kv('Nama lengkap',s.n)+kv('Tempat, tanggal lahir',s.ttl)+kv('Alamat lengkap',s.al)+kv('Kelas',s.kl)+kv('Kamar',s.km)+kv('No. WhatsApp',s.tel||'-'))+
+ (adm()?akunSec(s):'')+sec('Biografi',fotoRow(s)+kv('Nama lengkap',s.n)+bioRows(s))+
  sec('Laporan Keuangan (Saldo '+rp(saldo(s))+')',mutasi(s,5)+'<button class="add" data-act="totab" data-a="'+s.id+'">Buka tabungan lengkap ›</button>')+
  sec('Nilai',list(s.nilai,function(q,i){return nrow(s,q,i)}),'nad')+
  sec('Absen ('+c.Hadir+' hadir · '+c.Izin+' izin · '+c.Sakit+' sakit · '+c.Alpa+' alpa)',absList(s),'aad')+
@@ -690,7 +708,7 @@ function xl(rows,sheet,nm){if(!window.XLSX){toast('Pustaka Excel belum termuat')
 function absL(){return DB.S.filter(function(x){return x.aktif&&(absK==='Semua'||x.kl===absK)})}
 function renderAg(){if(!DB.G)DB.G=[];var L=DB.G.filter(function(g){return g.d>=today()}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
  $('agl').innerHTML=L.length?L.map(function(g){return '<div class="card ag"><div class="ad"><span>'+g.d.slice(8,10)+'<small>'+BLN[+g.d.slice(5,7)-1]+'</small></span></div><div style="flex:1"><b>'+esc(g.j)+'</b><span>'+esc([g.w,g.p].filter(Boolean).join(' · ')||'-')+'</span></div><button class="dl adm" data-act="dag" data-a="'+g.id+'" aria-label="Hapus">🗑</button></div>'}).join(''):'<div class="note">Belum ada agenda.</div>'}
-function renderAbs(){if(!absD)absD=today();var ks=['Semua'];DB.S.forEach(function(x){if(ks.indexOf(x.kl)<0)ks.push(x.kl)});var c={Hadir:0,Izin:0,Sakit:0,Alpa:0},h='';
+function renderAbs(){if(!absD)absD=today();var ks=['Semua'];DB.S.forEach(function(x){if(ks.indexOf(x.kl)<0)ks.push(x.kl)});ks=['Semua'].concat(ks.slice(1).sort(klCmp));var c={Hadir:0,Izin:0,Sakit:0,Alpa:0},h='';
  absL().forEach(function(x){var e=x.absen.filter(function(a){return a.d===absD})[0],st=e?e.s:'';if(st)c[st]++;h+='<div class="card pr" style="margin-bottom:8px"><div class="av">'+ini(x.n)+'</div><div class="gr"><b>'+esc(x.n)+'</b><small>'+esc(x.kl)+' · Kamar '+esc(x.km)+'</small></div><div class="ab">'+['Hadir','Izin','Sakit','Alpa'].map(function(k){return '<button class="'+k+(st===k?' on':'')+'" data-act="abs" data-a="'+x.id+'" data-b="'+k+'">'+k[0]+'</button>'}).join('')+'</div></div>'});
  $('ab').innerHTML='<div class="seg" style="gap:8px;margin-bottom:10px"><select class="srch" data-sel="abk" style="margin:0;flex:1">'+ks.map(function(k){return '<option'+(k===absK?' selected':'')+'>'+esc(k)+'</option>'}).join('')+'</select><input class="srch" type="date" data-sel="abd" value="'+absD+'" style="margin:0;flex:1"></div><div class="stats" style="grid-template-columns:repeat(4,1fr)">'+['Hadir','Izin','Sakit','Alpa'].map(function(k){return '<div class="card stat"><b>'+c[k]+'</b><span>'+k+'</span></div>'}).join('')+'</div><div class="seg" style="gap:8px;margin-bottom:12px"><button class="btn" style="flex:1" data-act="aball">Hadirkan semua</button><button class="btn o" style="flex:1" data-act="abx">⬇ Rekap bulan ini</button></div>'+(h||'<div class="note">Tidak ada santri aktif di kelas ini.</div>')}
 A.abs=function(a,k){var x=sn(a),e=x.absen.filter(function(q){return q.d===absD})[0];if(e)e.s=k;else x.absen.push({d:absD,s:k});R()};
@@ -740,7 +758,7 @@ A.sdel=function(a){var x=sn(a);form('Hapus santri '+x.n+'? Nilai, absen, hafalan
 var absTab='in';
 function riwayat(){var dm={};absL().forEach(function(x){x.absen.forEach(function(q){var d=dm[q.d]=dm[q.d]||{H:0,I:0,S:0,A:0,no:[]};d[q.s[0]]=(d[q.s[0]]||0)+1;if(q.s!=='Hadir')d.no.push(x.n+' ('+q.s[0]+')')})});
  var ds=Object.keys(dm).sort().reverse();return ds.length?ds.map(function(d){var o=dm[d],sv=(DB.AB||{})[d+'|'+absK];return '<button class="row" data-act="abo" data-a="'+d+'" style="display:block"><div class="seg"><b>'+new Date(d+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'})+'</b><span class="bd'+(sv?'':' off')+'">'+(sv?'Tersimpan':'Belum disimpan')+'</span></div><small>Hadir '+o.H+' · Izin '+o.I+' · Sakit '+o.S+' · Alpa '+o.A+'</small>'+(o.no.length?'<small style="display:block;margin-top:3px">Tidak hadir: '+esc(o.no.join(', '))+'</small>':'')+'</button>'}).join(''):'<div class="note">Belum ada data absen.</div>'}
-function renderAbs(){if(!absD)absD=today();var ks=['Semua'];DB.S.forEach(function(x){if(ks.indexOf(x.kl)<0)ks.push(x.kl)});var c={Hadir:0,Izin:0,Sakit:0,Alpa:0},h='',n=0;
+function renderAbs(){if(!absD)absD=today();var ks=['Semua'];DB.S.forEach(function(x){if(ks.indexOf(x.kl)<0)ks.push(x.kl)});ks=['Semua'].concat(ks.slice(1).sort(klCmp));var c={Hadir:0,Izin:0,Sakit:0,Alpa:0},h='',n=0;
  var top='<div class="tabs"><button class="'+(absTab==='in'?'on':'')+'" data-act="abt" data-a="in">Input</button><button class="'+(absTab==='rw'?'on':'')+'" data-act="abt" data-a="rw">Riwayat harian</button></div><div class="seg" style="gap:8px;margin-bottom:10px"><select class="srch" data-sel="abk" style="margin:0;flex:1">'+ks.map(function(k){return '<option'+(k===absK?' selected':'')+'>'+esc(k)+'</option>'}).join('')+'</select>'+(absTab==='in'?'<input class="srch" type="date" data-sel="abd" value="'+absD+'" style="margin:0;flex:1">':'')+'</div>';
  if(absTab==='rw'){$('ab').innerHTML=top+riwayat();return}
  absL().forEach(function(x){var e=x.absen.filter(function(a){return a.d===absD})[0],st=e?e.s:'';if(st){c[st]++;n++}h+='<div class="card pr" style="margin-bottom:8px"><div class="av">'+ini(x.n)+'</div><div class="gr"><b>'+esc(x.n)+'</b><small>'+esc(x.kl)+' · Kamar '+esc(x.km)+'</small></div><div class="ab">'+['Hadir','Izin','Sakit','Alpa'].map(function(k){return '<button class="'+k+(st===k?' on':'')+'" data-act="abs" data-a="'+x.id+'" data-b="'+k+'">'+k[0]+'</button>'}).join('')+'</div></div>'});
@@ -793,10 +811,10 @@ var API=(window.SANTRI_API&&/^https:\/\//.test(window.SANTRI_API))?window.SANTRI
 try{TOK=localStorage.getItem('santri-tok')||sessionStorage.getItem('santri-tok')||''}catch(e){}
 function ensureK(){}
 function api(a,d){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a:a,tok:TOK},d||{}))}).then(function(r){return r.json()})}
-var APP_VER='2026.11.11',SRV='';
+var APP_VER='2026.11.13',SRV='';
 function setVer(){var e=$('ver');if(e)e.textContent='Versi aplikasi '+APP_VER+(REMOTE?' · versi server '+(SRV||'lama (perbarui Code.gs)'):'')}
 function setSync(t){var e=$('syn');if(e)e.textContent=t}
-function save(){if(!REMOTE){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}return}if(me!=='admin'||!LOADED)return;clearTimeout(stm);SAV=true;setSync('Menyimpan...');
+function save(){if(!REMOTE){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}return}if(me!=='admin'||!LOADED)return;DIRTY++;clearTimeout(stm);SAV=true;setSync('Menyimpan...');
  stm=setTimeout(function(){api('save',{db:DB}).then(function(r){SAV=false;if(!r.ok)toast('Gagal menyimpan: '+(r.err||''));else{setSync('Tersimpan ke Google Spreadsheet '+new Date().toLocaleTimeString('id-ID'));if(r.sync&&r.sync.tables&&r.sync.tables.length&&r.db){DB=r.db;fixDB();renderAll();toast(syncMsg(r.sync))}}}).catch(function(){SAV=false;toast('Gagal terhubung ke server')})},600)}
 function lg(a){var e={t:Date.now(),w:who(),a:a};if(REMOTE){api('act',{t:a}).catch(function(){});ACT.unshift(e);if(ACT.length>100)ACT.length=100;return}DB.log.unshift(e);if(DB.log.length>200)DB.log.length=200;save()}
 function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'}
@@ -809,16 +827,22 @@ var _ra=renderAll;renderAll=function(){try{_ra()}catch(e){console.error('renderA
 var _go=go;go=function(v){_go(v);if(REMOTE&&!adm()&&LOADED&&!SEENV[v]){SEENV[v]=1;lg('Membuka menu '+({home:'Beranda',pus:'Perpustakaan',tab:'Tabungan',qur:"Al-Qur'an",pro:'Profil',rap:'Raport',menu:'Menu'}[v]||v))}};
 /* login */
 function showLogin(msg){document.documentElement.classList.add('ready');$('lgn').style.display='flex';$('le').textContent=msg||''}
-function fixDB(){var OD=window.SANTRI_ORG||'FS2M JABODETABEK';if(typeof DB.org!=='string'||!DB.org||/^Pondok Pesantren( Al-Amin)?$/.test(DB.org))DB.org=OD;['O','S','P','M','G','N'].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});if(!DB.log)DB.log=[];DB.S.forEach(function(x){['nilai','absen','haf','tab'].forEach(function(k){if(!Array.isArray(x[k]))x[k]=[]})});
+function fixDB(){try{(DB.S||[]).forEach(migrate)}catch(e){}var OD=window.SANTRI_ORG||'FS2M JABODETABEK';if(typeof DB.org!=='string'||!DB.org||/^Pondok Pesantren( Al-Amin)?$/.test(DB.org))DB.org=OD;['O','S','P','M','G','N'].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});if(!DB.log)DB.log=[];DB.S.forEach(function(x){['nilai','absen','haf','tab'].forEach(function(k){if(!Array.isArray(x[k]))x[k]=[]})});
  if(!Array.isArray(DB.F))DB.F=['Fiqih','Ushul Fiqih','Nahwu','Sharaf','Balaghah','Mantiq','Tafsir',"Ulumul Qur'an",'Hadis','Mushthalah Hadis','Akidah / Tauhid','Tasawuf / Akhlak','Tarikh / Sirah','Faraidh','Tajwid / Qiraat','Lainnya'];
  DB.P.forEach(function(q){if(q.f&&DB.F.indexOf(q.f)<0)DB.F.push(q.f)})}
-function applyLoad(r,first){document.documentElement.classList.add('ready');DB=r.db||{org:'Pondok Pesantren',O:[],nid:1000,S:[],P:[],M:[],G:[],N:[],log:[]};fixDB();ACT=r.log||[];SEEN=r.seen||{};if(r.sheetUrl)SHEET_URL=r.sheetUrl;
+function applyLoad(r,first){document.documentElement.classList.add('ready');DB=r.db||{org:'Pondok Pesantren',O:[],nid:1000,S:[],P:[],M:[],G:[],N:[],log:[]};fixDB();ACT=r.log||[];SEEN=r.seen||{};if(r.sheetUrl)SHEET_URL=r.sheetUrl;if(r.wil)mergeWil(r.wil);
  if(first){me=r.role==='admin'?'admin':r.sid;viewS=me==='admin'?null:me;tsel=null;tabQ='';absK='Semua';curFan=null;LOADED=true;SEENV={};$('lgn').style.display='none';
   if(me==='admin'&&!DB.O.length){DB.O.push({id:1,n:'Dewan Harian',open:true,m:[]});save()}}
- renderAll();if(first){SRV=r.ver||'';setVer();go('home');setSync('Terhubung ke Google Spreadsheet');if(r.role==='admin'&&SRV<MIN_SRV)setTimeout(function(){toast('Code.gs di Apps Script belum versi terbaru. Tempel Code.gs baru lalu Terapkan Versi baru.')},800);if(r.role==='admin'&&r.sync&&r.sync.tables&&r.sync.tables.length)setTimeout(function(){toast(syncMsg(r.sync))},1600)}}
-function loadRemote(){return api('load').then(function(r){if(!r.ok){TOK='';try{localStorage.removeItem('santri-tok'),sessionStorage.removeItem('santri-tok')}catch(e){}showLogin(r.err);return}applyLoad(r,true)}).catch(function(){showLogin('Tidak bisa terhubung ke server. Periksa internet Anda.')})}
-$('lb').onclick=function(){var u=$('lu').value.trim(),p=$('lp').value;if(!u||!p){$('le').textContent='Isi username dan kata sandi';return}$('lb').disabled=true;$('le').textContent='';
- api('login',{u:u,p:p}).then(function(r){$('lb').disabled=false;if(!r.ok){$('le').textContent=r.err||'Gagal masuk';return}TOK=r.tok;try{(($('lrem')&&!$('lrem').checked)?sessionStorage:localStorage).setItem('santri-tok',TOK)}catch(e){}$('lp').value='';return loadRemote()}).catch(function(){$('lb').disabled=false;$('le').textContent='Tidak bisa terhubung ke server'})};
+ renderAll();if(first){SRV=r.ver||'';setVer();go('home');setSync('Terhubung ke Google Spreadsheet');if(r.role==='admin'&&SRV<MIN_SRV)setTimeout(function(){toast('Code.gs di Apps Script belum versi terbaru. Tempel Code.gs baru lalu Terapkan Versi baru.')},800);if(r.role==='admin')setTimeout(bgSync,400)}}
+function loadRemote(){return api('load',{light:1}).then(function(r){if(!r.ok){TOK='';try{localStorage.removeItem('santri-tok'),sessionStorage.removeItem('santri-tok')}catch(e){}showLogin(r.err);return}applyLoad(r,true)}).catch(function(){showLogin('Tidak bisa terhubung ke server. Periksa internet Anda.')})}
+function loginBusy(on){var b=$('lb');b.disabled=on;b.classList.toggle('busy',on);if(b.firstChild)b.firstChild.nodeValue=on?'Memproses...':'Masuk';$('lu').disabled=on;$('lp').disabled=on}
+$('lb').onclick=function(){var u=$('lu').value.trim(),p=$('lp').value;if(!u||!p){$('le').textContent='Isi username dan kata sandi';return}loginBusy(true);$('le').textContent='';
+ api('login',{u:u,p:p}).then(function(r){
+  if(!r.ok){loginBusy(false);$('le').textContent=r.err||'Gagal masuk';$('lp').focus();try{$('lp').select()}catch(e){}return}
+  TOK=r.tok;try{(($('lrem')&&!$('lrem').checked)?sessionStorage:localStorage).setItem('santri-tok',TOK)}catch(e){}
+  if(r.data&&r.data.ok){applyLoad(r.data,true);loginBusy(false);$('lp').value='';return}
+  return loadRemote().then(function(){loginBusy(false);$('lp').value=''})
+ }).catch(function(){loginBusy(false);$('le').textContent='Tidak bisa terhubung ke server. Periksa internet Anda.'})};
 $('lp').onkeydown=function(e){if(e.key==='Enter')$('lb').click()};
 $('crx').onclick=function(){$('cr').classList.remove('on')};
 A.acc=function(){if(!REMOTE){toast('Mode demo lokal tidak memakai login');return}api('logout').catch(function(){});TOK='';try{localStorage.removeItem('santri-tok'),sessionStorage.removeItem('santri-tok')}catch(e){}location.reload()};
@@ -953,7 +977,7 @@ A.apeng=function(){if(!DB.O.length)DB.O.push({id:1,n:'Dewan Harian',open:true,m:
 fixDB();
 
 /* ===== v2026.11.5: dashboard, menu, login, desktop ===== */
-var MIN_SRV='2026.11.7',SHEET_URL='';
+var MIN_SRV='2026.11.9',SHEET_URL='';
 function ic(n,c){return '<svg class="'+(c||'ic')+'"><use href="#i-'+n+'"/></svg>'}
 function isDark(){var r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)}
 function todayStats(){var t=0,h=0;DB.S.forEach(function(x){if(x.aktif===false)return;t++;var e=x.absen.filter(function(q){return q.d===today()})[0];if(e&&e.s==='Hadir')h++});return{tot:t,h:h}}
@@ -974,7 +998,7 @@ function renderHome(){var el=$('dash');if(!el)return;var isA=adm(),x=isA?null:sn
  var pages=menuPages(),mg='<div class="mg">'+pages.map(function(p,pi){return '<div class="mp">'+p.map(function(m,i){return tileHtml(m,pi===0&&i===0)}).join('')+'</div>'}).join('')+'</div><div class="dots">'+pages.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>'}).join('')+'</div>';
  var katT,katGo,kat='';
  if(isA){katT='Kategori Kelas';katGo='san';var cls={};DB.S.forEach(function(s){if(s.aktif===false)return;var k=s.kl||'-',c=cls[k]=cls[k]||{t:0,h:0};c.t++;var e=s.absen.filter(function(q){return q.d===today()})[0];if(e&&e.s==='Hadir')c.h++});
-  var ks=Object.keys(cls);kat=ks.length?ks.map(function(k,i){var c=cls[k],p=c.t?Math.round(c.h*100/c.t):0;return '<button class="kcard k'+(i%3)+'" data-act="kls" data-a="'+esc(k)+'"><b>'+esc(k)+'</b><small>*'+c.t+' Santri</small><div class="kb"><i style="width:'+p+'%"></i></div><em>'+p+'%</em></button>'}).join(''):'<div class="kcard k0"><b>Belum ada kelas</b><small>Tambahkan santri di Data Santri</small><svg class="lk"><use href="#n-lock"/></svg></div>'}
+  var ks=Object.keys(cls).sort(klCmp);kat=ks.length?ks.map(function(k,i){var c=cls[k],p=c.t?Math.round(c.h*100/c.t):0;return '<button class="kcard k'+(i%3)+'" data-act="kls" data-a="'+esc(k)+'"><b>'+esc(k)+'</b><small>*'+c.t+' Santri</small><div class="kb"><i style="width:'+p+'%"></i></div><em>'+p+'%</em></button>'}).join(''):'<div class="kcard k0"><b>Belum ada kelas</b><small>Tambahkan santri di Data Santri</small><svg class="lk"><use href="#n-lock"/></svg></div>'}
  else{katT='Folder Kitab';katGo='pus';var fs=DB.F.filter(function(f){return fanCount(f)>0});if(!fs.length)fs=DB.F.slice(0,6);kat=fs.length?fs.map(function(f,i){return '<button class="kcard k'+(i%3)+'" data-act="fgo" data-a="'+esc(f)+'"><b>'+esc(f)+'</b><small>*'+fanCount(f)+' Kitab</small>'+(fanCount(f)?'':'<svg class="lk"><use href="#n-lock"/></svg>')+'</button>'}).join(''):'<div class="kcard k0"><b>Belum ada folder</b><small>Kitab akan muncul di sini</small></div>'}
  var it=[];it.push(isA?{i:'clip',t:'Absensi hari ini',s:st.h+' dari '+st.tot+' santri hadir',w:pct+'%',go:'abs'}:{i:'quran',t:'Progres hafalan kamu',s:eq.toFixed(1)+' dari '+tj+' juz',w:pct+'%',act:'gohaf'});(DB.N||[]).slice().sort(function(a,b){return b.t-a.t}).slice(0,3).forEach(function(n){it.push({i:'mega',t:n.j,s:n.i,w:ago(n.t)})});
  (DB.G||[]).filter(function(g){return g.d>=today()}).sort(function(a,b){return a.d<b.d?-1:1}).slice(0,3).forEach(function(g){it.push({i:'cal',t:g.j,s:[g.w,g.p].filter(Boolean).join(' · ')||'-',w:g.d.slice(8,10)+' '+BLN[+g.d.slice(5,7)-1]})});
@@ -1043,7 +1067,7 @@ A.kota=function(){form('Lokasi Waktu Sholat',[{k:'k',l:'Kota (dipakai untuk meng
 /* ===== v2026.11.9: sinkron dua arah dengan Google Spreadsheet ===== */
 function syncMsg(i){if(!i||!i.tables||!i.tables.length)return 'Tidak ada perubahan di Spreadsheet';var m='Sinkron dari Spreadsheet: '+i.tables.join(', ');if(i.tambah)m+=' · +'+i.tambah+' santri';if(i.hapus)m+=' · −'+i.hapus+' santri';if(i.akun)m+=' · '+i.akun+' akun';if(i.peringatan&&i.peringatan.length)m+=' · '+i.peringatan.length+' baris dilewati';return m}
 A.syn=function(){if(!REMOTE){toast('Tersedia setelah aplikasi terhubung ke Google Spreadsheet');return}clearTimeout(stm);toast('Mengambil perubahan dari Spreadsheet...');
- api('sync').then(function(r){if(!r.ok){toast(r.err||'Gagal sinkron');return}if(r.sheetUrl)SHEET_URL=r.sheetUrl;if(r.db){DB=r.db;fixDB();renderAll()}toast(syncMsg(r.sync));if(r.sync&&r.sync.peringatan&&r.sync.peringatan.length)setTimeout(function(){alertLines(r.sync.peringatan)},2600)}).catch(function(){toast(NETERR)})};
+ api('sync').then(function(r){if(!r.ok){toast(r.err||'Gagal sinkron');return}if(r.sheetUrl)SHEET_URL=r.sheetUrl;if(r.wil)mergeWil(r.wil);if(r.db){DB=r.db;fixDB();renderAll()}toast(syncMsg(r.sync));if(r.sync&&r.sync.peringatan&&r.sync.peringatan.length)setTimeout(function(){alertLines(r.sync.peringatan)},2600)}).catch(function(){toast(NETERR)})};
 function alertLines(L){form('Baris yang dilewati ('+L.length+')',[],function(){},'Mengerti');$('ff').innerHTML='<div style="font-size:12.5px;line-height:1.6;color:var(--soft);max-height:46vh;overflow:auto">'+L.slice(0,40).map(function(x){return '• '+esc(x)}).join('<br>')+(L.length>40?'<br>... dan '+(L.length-40)+' lainnya':'')+'</div>'}
 A.sheet=function(){if(SHEET_URL)window.open(SHEET_URL,'_blank');else toast('Alamat Spreadsheet belum diterima. Ketuk Sinkron dulu.')};
 
@@ -1056,8 +1080,132 @@ A.sxi=function(){$('xi').click()};
 A.sfil=function(a){sfil=a||'all';renderS()};
 $('addm').addEventListener('click',function(e){if(e.target===this||e.target.closest('[data-x]'))this.classList.remove('on')});
 
+/* ===== v2026.11.12: biodata santri (tempat/tanggal lahir terpisah, alamat bertingkat, pondok, kelas bertingkat) ===== */
+var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var PONDOK=(window.SANTRI_PONDOK&&window.SANTRI_PONDOK.length)?window.SANTRI_PONDOK:['Induk','HMC','HMA','HMS',"Haji Ya'qub",'Darussalam'];
+var TINGKAT={'Ibtidaiyah':['I Ibtidaiyah','II Ibtidaiyah','III Ibtidaiyah','IV Ibtidaiyah','V Ibtidaiyah','VI Ibtidaiyah'],'Tsanawiyah':['I Tsanawiyah','II Tsanawiyah','III Tsanawiyah'],'Aliyah':['I Aliyah','II Aliyah','III Aliyah'],"Ma'had Aly":["Ma'had Aly Semester 1-2","Ma'had Aly Semester 3-4","Ma'had Aly Semester 5-6","Ma'had Aly Semester 7-8"]};
+var KELAS_ALL=[];Object.keys(TINGKAT).forEach(function(t){KELAS_ALL=KELAS_ALL.concat(TINGKAT[t])});
+function klCmp(a,b){var x=KELAS_ALL.indexOf(a),y=KELAS_ALL.indexOf(b);if(x<0&&y<0)return a<b?-1:a>b?1:0;if(x<0)return 1;if(y<0)return -1;return x-y}
+function tingkatOf(k){for(var t in TINGKAT)if(TINGKAT[t].indexOf(k)>-1)return t;return ''}
+var WIL={"Kota Bekasi":{"Bantar Gebang":["Bantar Gebang","Cikiwul","Ciketing Udik","Sumur Batu"],"Bekasi Barat":["Bintara","Bintara Jaya","Jakasampurna","Kota Baru","Kranji"],"Bekasi Selatan":["Jaka Mulya","Jaka Setia","Kayuringin Jaya","Margajaya","Pekayon Jaya"],"Bekasi Timur":["Aren Jaya","Bekasi Jaya","Duren Jaya","Margahayu"],"Bekasi Utara":["Harapan Baru","Harapan Jaya","Kaliabang Tengah","Marga Mulya","Perwira","Teluk Pucung"],"Jatiasih":["Jatiasih","Jatikramat","Jatiluhur","Jatimekar","Jatirasa","Jatisari"],"Jatisampurna":["Jatikarya","Jatiraden","Jatirangga","Jatiranggon","Jatisampurna"],"Medan Satria":["Harapan Mulya","Kali Baru","Medan Satria","Pejuang"],"Mustika Jaya":["Cimuning","Mustika Jaya","Mustika Sari","Padurenan"],"Pondok Gede":["Jaticempaka","Jatibening","Jatibening Baru","Jatimakmur","Jatiwaringin"],"Pondok Melati":["Jatimelati","Jatimurni","Jatirahayu","Jatiwarna"],"Rawalumbu":["Bojong Menteng","Bojong Rawalumbu","Pengasinan","Sepanjang Jaya"]},"Kabupaten Bekasi":{"Babelan":null,"Bojongmangu":null,"Cabangbungin":null,"Cibarusah":null,"Cibitung":null,"Cikarang Barat":null,"Cikarang Pusat":null,"Cikarang Selatan":null,"Cikarang Timur":null,"Cikarang Utara":null,"Karangbahagia":null,"Kedungwaringin":null,"Muaragembong":null,"Pebayuran":null,"Serang Baru":null,"Setu":null,"Sukakarya":null,"Sukatani":null,"Sukawangi":null,"Tambelang":null,"Tambun Selatan":null,"Tambun Utara":null,"Tarumajaya":null},"Kota Depok":{"Beji":null,"Bojongsari":null,"Cilodong":null,"Cimanggis":null,"Cinere":null,"Cipayung":null,"Limo":null,"Pancoran Mas":null,"Sawangan":null,"Sukmajaya":null,"Tapos":null},"Kota Bogor":{"Bogor Barat":null,"Bogor Selatan":null,"Bogor Tengah":null,"Bogor Timur":null,"Bogor Utara":null,"Tanah Sareal":null},"Kabupaten Bogor":{"Babakan Madang":null,"Bojonggede":null,"Caringin":null,"Cariu":null,"Ciampea":null,"Ciawi":null,"Cibinong":null,"Cibungbulang":null,"Cigombong":null,"Cigudeg":null,"Cijeruk":null,"Cileungsi":null,"Ciomas":null,"Cisarua":null,"Ciseeng":null,"Citeureup":null,"Dramaga":null,"Gunung Putri":null,"Gunung Sindur":null,"Jasinga":null,"Jonggol":null,"Kemang":null,"Klapanunggal":null,"Leuwiliang":null,"Leuwisadeng":null,"Megamendung":null,"Nanggung":null,"Pamijahan":null,"Parung":null,"Parung Panjang":null,"Rancabungur":null,"Rumpin":null,"Sukajaya":null,"Sukamakmur":null,"Sukaraja":null,"Tajurhalang":null,"Tamansari":null,"Tanjungsari":null,"Tenjo":null,"Tenjolaya":null},"Kota Tangerang":{"Batuceper":null,"Benda":null,"Cibodas":null,"Ciledug":null,"Cipondoh":null,"Jatiuwung":null,"Karang Tengah":null,"Karawaci":null,"Larangan":null,"Neglasari":null,"Periuk":null,"Pinang":null,"Tangerang":null},"Kota Tangerang Selatan":{"Ciputat":null,"Ciputat Timur":null,"Pamulang":null,"Pondok Aren":null,"Serpong":null,"Serpong Utara":null,"Setu":null},"Kabupaten Tangerang":{"Balaraja":null,"Cikupa":null,"Cisauk":null,"Cisoka":null,"Curug":null,"Gunung Kaler":null,"Jambe":null,"Jayanti":null,"Kelapa Dua":null,"Kemiri":null,"Kosambi":null,"Kresek":null,"Kronjo":null,"Legok":null,"Mauk":null,"Mekar Baru":null,"Pagedangan":null,"Pakuhaji":null,"Panongan":null,"Pasar Kemis":null,"Rajeg":null,"Sepatan":null,"Sepatan Timur":null,"Sindang Jaya":null,"Solear":null,"Sukadiri":null,"Sukamulya":null,"Teluknaga":null,"Tigaraksa":null},"Jakarta Pusat":{"Cempaka Putih":null,"Gambir":null,"Johar Baru":null,"Kemayoran":null,"Menteng":null,"Sawah Besar":null,"Senen":null,"Tanah Abang":null},"Jakarta Utara":{"Cilincing":null,"Kelapa Gading":null,"Koja":null,"Pademangan":null,"Penjaringan":null,"Tanjung Priok":null},"Jakarta Barat":{"Cengkareng":null,"Grogol Petamburan":null,"Kalideres":null,"Kebon Jeruk":null,"Kembangan":null,"Palmerah":null,"Taman Sari":null,"Tambora":null},"Jakarta Selatan":{"Cilandak":null,"Jagakarsa":null,"Kebayoran Baru":null,"Kebayoran Lama":null,"Mampang Prapatan":null,"Pancoran":null,"Pasar Minggu":null,"Pesanggrahan":null,"Setiabudi":null,"Tebet":null},"Jakarta Timur":{"Cakung":null,"Cipayung":null,"Ciracas":null,"Duren Sawit":null,"Jatinegara":null,"Kramat Jati":null,"Makasar":null,"Matraman":null,"Pasar Rebo":null,"Pulo Gadung":null},"Kepulauan Seribu":{"Kepulauan Seribu Selatan":null,"Kepulauan Seribu Utara":null}};
+function kabList(){return Object.keys(WIL)}
+function kecList(k){return WIL[k]?Object.keys(WIL[k]).sort():[]}
+function kelList(k,c){var l=WIL[k]&&WIL[k][c];return l?l.slice().sort():null}
+function mergeWil(rows){(rows||[]).forEach(function(r){var k=r[0],c=r[1],l=r[2];WIL[k]=WIL[k]||{};if(!WIL[k][c])WIL[k][c]=l?[]:null;if(l&&WIL[k][c].indexOf(l)<0)WIL[k][c].push(l)})}
+/* tanggal */
+function mkIso(y,m,d){var t=new Date(y,m-1,d);if(t.getFullYear()!==y||t.getMonth()!==m-1||t.getDate()!==d)return '';return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
+function isoOf(t){return mkIso(t.getFullYear(),t.getMonth()+1,t.getDate())}
+function monthIdx(w){w=String(w||'').toLowerCase();var c=[];for(var i=0;i<12;i++){var n=BLN[i].toLowerCase();if(n===w)return i+1;if(w.length>=3&&n.indexOf(w)===0)c.push(i+1)}return c.length===1?c[0]:0}
+function fmtTgl(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?(+m[3])+' '+BLN[+m[2]-1]+' '+m[1]:''}
+function parseTgl(v){if(v instanceof Date)return isoOf(v);var t=String(v==null?'':v).trim(),m;
+ if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t))return mkIso(+m[1],+m[2],+m[3]);
+ if(m=/^(\d{1,2})[\/.\-\s](\d{1,2})[\/.\-\s](\d{4})/.exec(t))return mkIso(+m[3],+m[2],+m[1]);
+ if(m=/^(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})/.exec(t)){var i=monthIdx(m[2]);if(i)return mkIso(+m[3],i,+m[1])}
+ return ''}
+function ageOf(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');if(!m)return -1;var n=new Date(),a=n.getFullYear()-(+m[1]);if(n.getMonth()+1<+m[2]||(n.getMonth()+1===+m[2]&&n.getDate()<+m[3]))a--;return a}
+function derive(s){s.ttl=[s.tl,fmtTgl(s.tgl)].filter(Boolean).join(', ')||'-';s.al=[s.alm,s.kel,s.kec,s.kab].filter(Boolean).join(', ')||'-';return s}
+function migrate(s){if(s.tl===undefined){var t=String(s.ttl||''),i=t.indexOf(',');s.tl=i>-1?t.slice(0,i).trim():(t==='-'?'':t.trim());s.tgl=i>-1?parseTgl(t.slice(i+1)):''}
+ if(s.alm===undefined){s.alm=(s.al&&s.al!=='-')?s.al:'';s.kab=s.kab||'';s.kec=s.kec||'';s.kel=s.kel||''}
+ if(s.pd===undefined)s.pd='';return derive(s)}
+function sIncomplete(s){return !(s.n&&s.tl&&s.tgl&&s.alm&&s.kel&&s.kec&&s.kab&&s.pd&&s.tel&&s.kl&&s.kl!=='-')}
+/* ketik tanggal: angka bulan langsung terbaca nama bulan */
+function dobParts(raw){var s=String(raw||'').replace(/[^0-9A-Za-z\s\/.\-]/g,''),toks=[],cur='',kind='',i,c,k;
+ for(i=0;i<s.length;i++){c=s.charAt(i);k=/\d/.test(c)?'d':(/[A-Za-z]/.test(c)?'a':'s');
+  if(k==='s'){if(cur){toks.push({t:cur,k:kind,closed:true});cur=''}continue}
+  if(cur&&k!==kind){toks.push({t:cur,k:kind,closed:true});cur=''}cur+=c;kind=k}
+ if(cur)toks.push({t:cur,k:kind,closed:false});
+ var P={d:'',dc:false,m:'',mc:false,mi:0,y:''},t=toks.shift(),more;
+ while(t&&t.k==='a')t=toks.shift();if(!t)return P;
+ more=toks.length>0;
+ if(t.t.length>=2){if(+t.t.charAt(0)>=4){P.d=t.t.charAt(0);t.t=t.t.slice(1)}else{P.d=t.t.slice(0,2);t.t=t.t.slice(2)}P.dc=true}
+ else{P.d=t.t;if(+t.t>=4||t.closed||more)P.dc=true;t.t=''}
+ if(!P.dc)return P;if(t.t)toks.unshift({t:t.t,k:'d',closed:t.closed});
+ t=toks.shift();if(!t)return P;more=toks.length>0;
+ if(t.k==='a'){P.mi=monthIdx(t.t);P.m=P.mi?BLN[P.mi-1]:t.t;P.mc=!!P.mi}
+ else{var a=t.t;if(a.length>=2){if(+a.charAt(0)>=2){P.m=a.charAt(0);a=a.slice(1)}else{P.m=a.slice(0,2);a=a.slice(2)}P.mc=true}
+  else{P.m=a;if(+a>=2||t.closed||more)P.mc=true;a=''}
+  P.mi=P.mc?((+P.m>=1&&+P.m<=12)?+P.m:0):0;if(a)toks.unshift({t:a,k:'d',closed:t.closed})}
+ if(!P.mc)return P;t=toks.shift();if(t&&t.k==='d')P.y=t.t.slice(0,4);return P}
+function dobFmt(raw){var P=dobParts(raw);if(!P.d)return '';var o=P.d;if(P.dc)o+=' ';if(P.m||P.mc){o+=P.mi?BLN[P.mi-1]:P.m;if(P.mc)o+=' '}if(P.y)o+=P.y;return o}
+function dobIso(raw){var P=dobParts(raw);return(P.dc&&P.mi&&P.y.length===4)?mkIso(+P.y,P.mi,+P.d):''}
+/* formulir santri */
+function fld(l,inner,opt){return '<label class="lb">'+l+(opt?' <i class="op">(opsional)</i>':' <i class="rq">*</i>')+'</label>'+inner}
+function optH(list,val,ph){return '<option value="">'+ph+'</option>'+list.map(function(o){return '<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+function sForm(title,v,cb){v=v||{};migrate(v);
+ var legacy=v.kl&&v.kl!=='-'&&KELAS_ALL.indexOf(v.kl)<0,tg=legacy?'Data lama':tingkatOf(v.kl),kabs=kabList().slice();if(v.kab&&kabs.indexOf(v.kab)<0)kabs.push(v.kab);
+ $('ft').textContent=title;
+ $('ff').innerHTML='<div class="fsec">Data diri</div>'+fld('Nama lengkap','<input id="f_n" value="'+esc(v.n||'')+'" autocomplete="off">')+fld('Tempat lahir','<input id="f_tl" value="'+esc(v.tl||'')+'" autocomplete="off">')
+ +fld('Tanggal lahir','<div class="dobw"><input id="f_tgl" class="dobi" inputmode="numeric" autocomplete="off" placeholder="mis. 12/11/2010" value="'+esc(fmtTgl(v.tgl))+'"><label class="dobp" title="Pilih dari kalender">📅<input type="date" id="f_tglp" min="1950-01-01" max="'+today()+'" value="'+esc(v.tgl||'')+'"></label></div><small class="hint" id="f_tglh"></small>')
+ +'<div class="fsec">Alamat</div>'+fld('Kota/Kabupaten','<select id="f_kab">'+optH(kabs,v.kab||'','Pilih kota/kabupaten')+'</select>')
+ +fld('Kecamatan','<select id="f_kec" disabled><option value="">Pilih kota/kabupaten dulu</option></select>')
+ +fld('Kelurahan/Desa','<div id="f_kelw"><select id="f_kel" disabled><option value="">Pilih kecamatan dulu</option></select></div>')
+ +fld('Alamat lengkap (jalan, RT/RW, nomor rumah)','<textarea id="f_alm" rows="2">'+esc(v.alm||'')+'</textarea>')
+ +'<div class="fsec">Pendidikan dan asrama</div>'+fld('Tingkat','<select id="f_tg">'+optH(Object.keys(TINGKAT).concat(legacy?['Data lama']:[]),tg,'Pilih tingkat')+'</select>')
+ +fld('Kelas','<select id="f_kl" disabled><option value="">Pilih tingkat dulu</option></select>')
+ +fld('Pondok','<select id="f_pd">'+optH(PONDOK,v.pd||'','Pilih pondok')+'</select>')
+ +fld('Kamar','<input id="f_km" value="'+esc(v.km&&v.km!=='-'?v.km:'')+'" autocomplete="off">',true)
+ +'<div class="fsec">Kontak</div>'+fld('No. WhatsApp (mis. 0812xxxxxxx)','<input id="f_tel" type="tel" inputmode="tel" value="'+esc(v.tel||'')+'" autocomplete="off">');
+ var K=$('f_kab'),C=$('f_kec'),T=$('f_tg'),Kl=$('f_kl');
+ function fillKec(sel){var l=kecList(K.value);if(sel&&l.indexOf(sel)<0)l.push(sel);C.innerHTML=optH(l,sel||'',K.value?'Pilih kecamatan':'Pilih kota/kabupaten dulu');C.disabled=!K.value;fillKel(sel?v.kel:'')}
+ function fillKel(sel){var box=$('f_kelw');if(!C.value){box.innerHTML='<select id="f_kel" disabled><option value="">Pilih kecamatan dulu</option></select>';return}
+  var l=kelList(K.value,C.value);
+  if(l){if(sel&&l.indexOf(sel)<0)l.push(sel);box.innerHTML='<select id="f_kel">'+optH(l,sel||'','Pilih kelurahan/desa')+'</select>'}
+  else box.innerHTML='<input id="f_kel" value="'+esc(sel||'')+'" placeholder="Ketik nama kelurahan/desa" autocomplete="off"><small class="hint">Daftar kelurahan/desa wilayah ini belum tersedia. Ketik manual, atau isi daftarnya di tab Wilayah pada Spreadsheet.</small>'}
+ function fillKelas(sel){var l=T.value==='Data lama'?[v.kl]:(TINGKAT[T.value]||[]);Kl.innerHTML=optH(l,sel||'',T.value?'Pilih kelas':'Pilih tingkat dulu');Kl.disabled=!T.value}
+ K.onchange=function(){fillKec('')};C.onchange=function(){fillKel('')};T.onchange=function(){fillKelas('')};
+ if(v.kab){fillKec(v.kec||'')}if(tg)fillKelas(v.kl);
+ var di=$('f_tgl'),dp=$('f_tglp'),dh=$('f_tglh');
+ function hint(){var iso=dobIso(di.value);if(!di.value){dh.textContent='Ketik angka (bulan langsung terbaca namanya) atau pilih dari kalender';dh.className='hint';return}
+  if(iso){var a=ageOf(iso);dh.textContent=fmtTgl(iso)+(a>=0?' · usia '+a+' tahun':'');dh.className='hint ok';di.classList.remove('bad')}else{dh.textContent='Tanggal belum lengkap atau tidak valid';dh.className='hint er'}}
+ di.addEventListener('input',function(){var f=dobFmt(di.value);if(f!==di.value)di.value=f;hint()});
+ di.addEventListener('beforeinput',function(e){if(e.inputType==='deleteContentBackward'&&di.value&&di.selectionStart===di.value.length&&di.selectionEnd===di.value.length){e.preventDefault();var t=di.value.replace(/\s+$/,''),m=/([A-Za-z]+)$/.exec(t);t=m?t.slice(0,t.length-m[1].length):t.slice(0,-1);di.value=dobFmt(t.replace(/\s+$/,''));hint()}});
+ dp.addEventListener('change',function(){if(dp.value){di.value=fmtTgl(dp.value);hint()}});hint();
+ $('ff').addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});$('ff').addEventListener('change',function(e){if(e.target.classList)e.target.classList.remove('bad')});
+ $('fs').textContent='Simpan';$('fm').classList.add('on');
+ $('fs').onclick=function(){
+  var r={n:$('f_n').value.trim(),tl:$('f_tl').value.trim(),tgl:dobIso(di.value),kab:K.value,kec:C.value,kel:($('f_kel').value||'').trim(),alm:$('f_alm').value.trim(),tg:T.value,kl:Kl.value,pd:$('f_pd').value,km:$('f_km').value.trim(),tel:$('f_tel').value.trim()};
+  var chk=[['n','Nama lengkap','f_n'],['tl','Tempat lahir','f_tl'],['tgl','Tanggal lahir','f_tgl'],['kab','Kota/Kabupaten','f_kab'],['kec','Kecamatan','f_kec'],['kel','Kelurahan/Desa','f_kel'],['alm','Alamat lengkap','f_alm'],['kl','Kelas','f_kl'],['pd','Pondok','f_pd'],['tel','No. WhatsApp','f_tel']],miss=[],first=null;
+  chk.forEach(function(f){if(!r[f[0]]){miss.push(f[1]);var el=$(f[2]);if(el){el.classList.add('bad');if(!first)first=el}}});
+  if(miss.length){if(first&&first.scrollIntoView)first.scrollIntoView({block:'center',behavior:'smooth'});toast(miss.length===1?miss[0]+' wajib diisi':'Lengkapi dulu: '+miss.join(', '));return}
+  if(!/^\+?[\d\s\-]{9,17}$/.test(r.tel)){$('f_tel').classList.add('bad');toast('No. WhatsApp tidak valid');return}
+  $('fm').classList.remove('on');cb(r)}}
+function applyS(x,r){x.n=r.n;x.tl=r.tl;x.tgl=r.tgl;x.kab=r.kab;x.kec=r.kec;x.kel=r.kel;x.alm=r.alm;x.kl=r.kl;x.pd=r.pd;x.km=r.km||'-';x.tel=r.tel;derive(x)}
+A.sad=function(){sForm('Tambah Santri',{},function(r){var ns=mk(DB.nid++,r.n);ns.aktif=true;applyS(ns,r);DB.S.push(ns);lg('Menambah santri '+r.n);R();toast('Santri ditambahkan')})};
+A.sed=function(){var x=cur2();sForm('Edit Biodata',x,function(r){applyS(x,r);lg('Mengubah biodata '+x.n);R()})};
+function bioRows(s){migrate(s);return kv('Tempat lahir',s.tl||'-')+kv('Tanggal lahir',fmtTgl(s.tgl)||'-')+kv('Alamat lengkap',s.alm||'-')+kv('Kelurahan/Desa',s.kel||'-')+kv('Kecamatan',s.kec||'-')+kv('Kota/Kabupaten',s.kab||'-')+kv('Kelas',s.kl)+kv('Pondok',s.pd||'-')+kv('Kamar',s.km)+kv('No. WhatsApp',s.tel||'-')}
+/* impor/ekspor Excel */
+function mapHdr(k){var l=String(k).toLowerCase().replace(/[^a-z0-9 ,\/.]/g,' ').replace(/\s+/g,' ').trim();
+ if(/^id\b/.test(l))return null;if(/tempat/.test(l)&&/tanggal|tgl/.test(l))return 'ttl';if(/tempat/.test(l))return 'tl';if(/tanggal|tgl|lahir/.test(l))return 'tgl';
+ if(/nama/.test(l))return 'n';if(/kelurahan|desa/.test(l))return 'kel';if(/kecamatan/.test(l))return 'kec';if(/kota|kabupaten|\bkab\b/.test(l))return 'kab';if(/alamat/.test(l))return 'alm';
+ if(/pondok/.test(l))return 'pd';if(/kelas/.test(l))return 'kl';if(/kamar/.test(l))return 'km';if(/telp|telepon|whatsapp|handphone|\bhp\b|\bwa\b/.test(l))return 'tel';return null}
+function normList(v,list){var l=String(v).toLowerCase().replace(/\s+/g,'');for(var i=0;i<list.length;i++)if(list[i].toLowerCase().replace(/\s+/g,'')===l)return list[i];return String(v)}
+function normKabIn(v){var l=String(v).toLowerCase().trim().replace(/^kab\.?\s*/,'kabupaten ').replace(/^kota adm\.?\s*/,'').replace(/^kota administrasi\s*/,'');var ks=kabList(),ex=ks.filter(function(k){return k.toLowerCase()===l})[0];if(ex)return ex;var c=ks.filter(function(k){return k.toLowerCase().indexOf(l)>-1});return c[0]||String(v).trim()}
+function normKelasIn(v){var t=String(v||'').trim();if(!t)return '';var l=t.toLowerCase().replace(/[\u2018\u2019`]/g,"'");
+ var lv=/ma'?had|mahad|\baly\b|semester/.test(l)?"Ma'had Aly":/ibtida/.test(l)?'Ibtidaiyah':/tsanaw|\bmts\b/.test(l)?'Tsanawiyah':/aliyah|\bma\b/.test(l)?'Aliyah':'';if(!lv)return t;
+ if(lv==="Ma'had Aly"){var m=/(\d)\s*[-\u2013]\s*(\d)/.exec(l);if(m)return "Ma'had Aly Semester "+m[1]+'-'+m[2];var s=/(\d)/.exec(l);if(s){var a=+s[1],lo=a%2?a:a-1;return "Ma'had Aly Semester "+lo+'-'+(lo+1)}return t}
+ var ROM=['I','II','III','IV','V','VI'],n=null,mm=/\b(vi|iv|v|iii|ii|i)\b/i.exec(t);if(mm)n=ROM.indexOf(mm[1].toUpperCase())+1;else{var d=/(\d)/.exec(l);if(d)n=+d[1]}
+ return(n&&n>=1&&n<=(lv==='Ibtidaiyah'?6:3))?ROM[n-1]+' '+lv:t}
+$('xi').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;if(!window.XLSX){toast('Pustaka Excel belum termuat, coba lagi');return}
+ var rd=new FileReader();rd.onload=function(){try{var wb=XLSX.read(rd.result,{type:'array',cellDates:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}),n=0,inc=0;
+  rows.forEach(function(row){var o={};Object.keys(row).forEach(function(k){var f2=mapHdr(k),v=row[k];if(!f2||v===''||v==null)return;var t=(v instanceof Date)?isoOf(v):String(v).trim();if(!t)return;
+    if(f2==='ttl'){var i=t.indexOf(',');o.tl=i>-1?t.slice(0,i).trim():t;if(i>-1)o.tgl=parseTgl(t.slice(i+1))}else if(f2==='tgl')o.tgl=(v instanceof Date)?isoOf(v):parseTgl(t);else o[f2]=t});
+   if(!o.n)return;var x=mk(DB.nid++,o.n);x.aktif=true;x.tl=o.tl||'';x.tgl=o.tgl||'';x.alm=o.alm||'';x.kab=o.kab?normKabIn(o.kab):'';x.kec=o.kec?normList(o.kec,kecList(x.kab)):'';x.kel=o.kel?normList(o.kel,kelList(x.kab,x.kec)||[]):'';
+   x.kl=o.kl?normKelasIn(o.kl):'-';x.pd=o.pd?normList(o.pd,PONDOK):'';x.km=o.km||'-';x.tel=o.tel||'';derive(x);DB.S.push(x);n++;if(sIncomplete(x))inc++});
+  lg('Impor Excel: '+n+' santri');R();toast(n?n+' santri diimpor'+(inc?' · '+inc+' belum lengkap':''):'Tidak ada baris yang cocok. Cek nama kolom.')}catch(x){toast('File Excel tidak bisa dibaca')}};rd.readAsArrayBuffer(f)};
+A.sx=function(){xl(DB.S.map(function(x){migrate(x);return{'Nama':x.n,'Tempat Lahir':x.tl,'Tanggal Lahir':fmtTgl(x.tgl),'Alamat Lengkap':x.alm,'Kelurahan':x.kel,'Kecamatan':x.kec,'Kota/Kabupaten':x.kab,'Kelas':x.kl==='-'?'':x.kl,'Pondok':x.pd,'Kamar':x.km==='-'?'':x.km,'No. WhatsApp':x.tel||'','Status':x.aktif?'Aktif':'Nonaktif'}}),'Santri','data-santri.xlsx')};
+A.xtpl=function(){xl([{'Nama':'Ahmad Fauzan','Tempat Lahir':'Bekasi','Tanggal Lahir':'12/11/2010','Alamat Lengkap':'Jl. Contoh No. 1 RT 01/RW 02','Kelurahan':'Bintara','Kecamatan':'Bekasi Barat','Kota/Kabupaten':'Kota Bekasi','Kelas':'I Tsanawiyah','Pondok':'Induk','Kamar':'A-1','No. WhatsApp':'081234567890'}],'Santri','template-santri.xlsx');toast('Template diunduh. Hapus baris contoh lalu isi data santri.')};
+
+/* ===== v2026.11.13: masuk lebih cepat ===== */
+var DIRTY=0;
+function bgSync(){if(!REMOTE||me!=='admin')return;
+ api('wil').then(function(r){if(r&&r.ok&&r.wil)mergeWil(r.wil)}).catch(function(){});
+ var d0=DIRTY;
+ api('sync',{dry:1}).then(function(r){if(!r||!r.ok||!r.sync||!r.sync.tables||!r.sync.tables.length||!r.db)return;if(r.sheetUrl)SHEET_URL=r.sheetUrl;
+  if(DIRTY!==d0)return;
+  DB=r.db;fixDB();renderAll();toast(syncMsg(r.sync));save()}).catch(function(){})}
+
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
 renderQ();renderAll();setVer();
-if(REMOTE){TOK?loadRemote():showLogin()}else{$('demoBar').style.display='block'}
+if(REMOTE){if(TOK)loadRemote();else{showLogin();api('ping').catch(function(){})}}else{$('demoBar').style.display='block'}
 })();
 </script></body></html>
