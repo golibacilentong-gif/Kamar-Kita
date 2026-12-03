@@ -8,16 +8,18 @@
 var ADMIN_USER = 'admin';
 var ADMIN_PASS = '88347931';
 var SESI_HARI = 30;           // lama login tetap aktif (hari)
-var SERVER_VER = '2026.11.7'; // jangan diubah; dipakai aplikasi untuk memeriksa versi
+var SERVER_VER = '2026.11.9'; // jangan diubah; dipakai aplikasi untuk memeriksa versi
 
 /* ---------- Pintu masuk ---------- */
 function doGet() { return out({ ok: true, info: 'API Aplikasi Santri aktif' }); }
 
 function doPost(e) {
+  var q;
+  try { q = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, err: 'Permintaan tidak valid.' }); }
+  if (q.a === 'ping') return out({ ok: true, ver: SERVER_VER });
   var lock = LockService.getScriptLock(), got = false;
   try {
     lock.waitLock(25000); got = true;
-    var q = JSON.parse(e.postData.contents);
     return out(route(q));
   } catch (err) {
     return out({ ok: false, err: String(err && err.message ? err.message : err) });
@@ -30,27 +32,35 @@ function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
+function loadPayload(s, db, light) {
+  if (s.role === 'admin') {
+    var info = { tables: [] };
+    if (db.S) { db.S.forEach(migrateS); annotateAkun(db); }
+    if (db.S && !light) {
+      info = syncSheets(db);
+      if (info.tables.length || !hasBaseline()) { writeDB(db); mirror(db); }
+    }
+    return { ok: true, ver: SERVER_VER, role: 'admin', db: db.S ? db : null, log: getLog(), seen: getSeen(), sync: info, sheetUrl: ss().getUrl() };
+  }
+  return { ok: true, ver: SERVER_VER, role: 'santri', sid: s.sid, db: forSantri(db, s.sid), log: [] };
+}
+
 function route(q) {
-  if (q.a === 'login') return login(q.u, q.p);
+  if (q.a === 'login') {
+    var lr = login(q.u, q.p);
+    if (lr.ok) { var ls = auth(lr.tok); if (ls) lr.data = loadPayload(ls, readDB(), true); }
+    return lr;
+  }
   var s = auth(q.tok);
   if (!s) return { ok: false, err: 'Sesi berakhir. Silakan masuk lagi.' };
+  if (q.a === 'wil') return s.role === 'admin' ? { ok: true, wil: readWilayah() } : { ok: false, err: 'Khusus admin.' };
   var db = readDB();
   if (s.role === 'santri') {
     var me = (db.S || []).filter(function (x) { return String(x.id) === String(s.sid); })[0];
     if (!me || me.aktif === false) return { ok: false, err: 'Akun tidak aktif.' };
   }
   switch (q.a) {
-    case 'load':
-      if (s.role === 'admin') {
-        var info = { tables: [] };
-        if (db.S) annotateAkun(db);
-        if (db.S && !q.light) {
-          info = syncSheets(db);
-          if (info.tables.length || !hasBaseline()) { writeDB(db); mirror(db); }
-        }
-        return { ok: true, ver: SERVER_VER, role: 'admin', db: db.S ? db : null, log: getLog(), seen: getSeen(), sync: info, sheetUrl: ss().getUrl() };
-      }
-      return { ok: true, ver: SERVER_VER, role: 'santri', sid: s.sid, db: forSantri(db, s.sid), log: [] };
+    case 'load': return loadPayload(s, db, !!q.light);
     case 'act': logAct(s, q.t); return { ok: true };
     case 'logout': dropTok(q.tok); return { ok: true };
   }
@@ -62,10 +72,10 @@ function route(q) {
       return info2.tables.length ? { ok: true, sync: info2, db: q.db } : { ok: true, sync: info2 };
     case 'sync':
       if (!db.S) return { ok: true, db: null, sync: { tables: [] }, sheetUrl: ss().getUrl() };
-      var info3 = syncSheets(db);
-      writeDB(db); mirror(db);
+      var info3 = syncSheets(db, !!q.dry);
+      if (!q.dry) { writeDB(db); mirror(db); }
       annotateAkun(db);
-      return { ok: true, db: db, sync: info3, sheetUrl: ss().getUrl() };
+      return { ok: true, db: (q.dry && !info3.tables.length) ? undefined : db, sync: info3, sheetUrl: ss().getUrl() };
     case 'mkak': var r = mkOne(q.sid, q.name); return { ok: true, username: r.username, password: r.password };
     case 'mkall': return { ok: true, list: mkAll(q.list || []) };
     case 'delak': delAkun(q.sid); return { ok: true };
@@ -366,11 +376,79 @@ function normAbsen(s) {
 }
 function md5(s) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, s, Utilities.Charset.UTF_8)); }
 
+var BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+function monthIdx(w) {
+  w = String(w || '').toLowerCase();
+  var c = [];
+  for (var i = 0; i < 12; i++) { if (BLN[i].toLowerCase() === w) return i + 1; if (w.length >= 3 && BLN[i].toLowerCase().indexOf(w) === 0) c.push(i + 1); }
+  return c.length === 1 ? c[0] : 0;
+}
+function mkIso(y, m, d) {
+  var dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return '';
+  return y + '-' + pad(m) + '-' + pad(d);
+}
+function parseTglID(v) {
+  if (v instanceof Date) return mkIso(v.getFullYear(), v.getMonth() + 1, v.getDate());
+  var t = String(v == null ? '' : v).trim(), m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t))) return mkIso(+m[1], +m[2], +m[3]);
+  if ((m = /^(\d{1,2})[\/.\-\s](\d{1,2})[\/.\-\s](\d{4})/.exec(t))) return mkIso(+m[3], +m[2], +m[1]);
+  if ((m = /^(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})/.exec(t))) { var mi = monthIdx(m[2]); if (mi) return mkIso(+m[3], mi, +m[1]); }
+  return '';
+}
+function fmtTglID(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? (+m[3]) + ' ' + BLN[+m[2] - 1] + ' ' + m[1] : ''; }
+function derive(s) {
+  s.ttl = [s.tl, fmtTglID(s.tgl)].filter(function (x) { return x; }).join(', ') || '-';
+  s.al = [s.alm, s.kel, s.kec, s.kab].filter(function (x) { return x; }).join(', ') || '-';
+}
+function migrateS(s) {
+  if (s.tl === undefined) {
+    var t = String(s.ttl || ''), i = t.indexOf(',');
+    s.tl = i > -1 ? t.slice(0, i).trim() : (t === '-' ? '' : t.trim());
+    s.tgl = i > -1 ? parseTglID(t.slice(i + 1)) : '';
+  }
+  if (s.alm === undefined) { s.alm = (s.al && s.al !== '-') ? s.al : ''; s.kab = s.kab || ''; s.kec = s.kec || ''; s.kel = s.kel || ''; }
+  if (s.pd === undefined) s.pd = '';
+  derive(s);
+}
+function normKelas(v) {
+  var t = String(v || '').trim();
+  if (!t) return '';
+  var l = t.toLowerCase().replace(/[\u2018\u2019`]/g, "'");
+  var lv = /ma'?had|mahad|\baly\b|semester/.test(l) ? "Ma'had Aly" : /ibtida/.test(l) ? 'Ibtidaiyah' : /tsanaw|\bmts\b/.test(l) ? 'Tsanawiyah' : /aliyah|\bma\b/.test(l) ? 'Aliyah' : '';
+  if (!lv) return t;
+  if (lv === "Ma'had Aly") {
+    var m = /(\d)\s*[-\u2013]\s*(\d)/.exec(l);
+    if (m) return "Ma'had Aly Semester " + m[1] + '-' + m[2];
+    var s = /(\d)/.exec(l);
+    if (s) { var a = +s[1], lo = a % 2 ? a : a - 1; return "Ma'had Aly Semester " + lo + '-' + (lo + 1); }
+    return t;
+  }
+  var ROM = ['I', 'II', 'III', 'IV', 'V', 'VI'], n = null, mm = /\b(vi|iv|v|iii|ii|i)\b/i.exec(t);
+  if (mm) n = ROM.indexOf(mm[1].toUpperCase()) + 1; else { var d = /(\d)/.exec(l); if (d) n = +d[1]; }
+  var max = lv === 'Ibtidaiyah' ? 6 : 3;
+  return (n && n >= 1 && n <= max) ? ROM[n - 1] + ' ' + lv : t;
+}
+function ensureWilayah() {
+  var s = ss().getSheetByName('Wilayah');
+  if (!s) { s = ss().insertSheet('Wilayah'); s.getRange(1, 1, 1, 3).setValues([['Kota/Kabupaten', 'Kecamatan', 'Kelurahan/Desa']]).setFontWeight('bold'); s.setFrozenRows(1); }
+  return s;
+}
+function readWilayah() {
+  var s = ensureWilayah();
+  if (s.getLastRow() < 2) return [];
+  return s.getDataRange().getValues().slice(1).filter(function (r) { return sv(r[0]) && sv(r[1]); }).map(function (r) { return [sv(r[0]), sv(r[1]), sv(r[2])]; });
+}
+
 function rowsOf(db) {
   var S = db.S || [], T = {}, i;
   var AK = akunMap();
-  T.Santri = { head: ['ID', 'Nama', 'Tempat, Tanggal Lahir', 'Alamat', 'Kelas', 'Kamar', 'No. WhatsApp', 'Status', 'Username', 'Kata Sandi', 'Akun', 'Target Hafalan (juz)', 'Catatan Wali'],
-    rows: S.map(function (x) { var a = AK[String(x.id)] || { un: '', pw: '' }; return [x.id, x.n, x.ttl || '', x.al || '', x.kl || '', x.km || '', x.tel || '', x.aktif === false ? 'Nonaktif' : 'Aktif', a.un, a.pw, a.un ? 'Ada' : '', (x.tg && x.tg.j) ? x.tg.j : '', x.cat || '']; }) };
+  T.Santri = { head: ['ID', 'Nama', 'Tempat Lahir', 'Tanggal Lahir', 'Alamat Lengkap', 'Kelurahan', 'Kecamatan', 'Kota/Kabupaten', 'Kelas', 'Pondok', 'Kamar', 'No. WhatsApp', 'Status', 'Username', 'Kata Sandi', 'Akun', 'Target Hafalan (juz)', 'Catatan Wali'],
+    rows: S.map(function (x) {
+      migrateS(x);
+      var a = AK[String(x.id)] || { un: '', pw: '' };
+      return [x.id, x.n, x.tl || '', fmtTglID(x.tgl), x.alm || '', x.kel || '', x.kec || '', x.kab || '', (x.kl && x.kl !== '-') ? x.kl : '', x.pd || '', (x.km && x.km !== '-') ? x.km : '', x.tel || '', x.aktif === false ? 'Nonaktif' : 'Aktif', a.un, a.pw, a.un ? 'Ada' : '', (x.tg && x.tg.j) ? x.tg.j : '', x.cat || ''];
+    }) };
   var pg = [];
   (db.O || []).forEach(function (o) { (o.m || []).forEach(function (m) { pg.push([o.n, m.n, m.j, m.k || '', m.r || '']); }); });
   T.Pengurus = { head: ['Organisasi', 'Nama', 'Jabatan', 'Kelas', 'Kamar'], rows: pg };
@@ -440,11 +518,15 @@ function mergeRows(base, sheet, client) {
   client.forEach(function (r) { var k = sig(r); if (removed[k] > 0) { removed[k]--; return; } out.push(r); });
   return out.concat(added);
 }
-function syncSheets(db) {
+var SYNC_DRY = false;
+function syncSheets(db, dry) {
   var ch = changedTabs(), info = { tables: ch, tambah: 0, hapus: 0, akun: 0, peringatan: [], dihapus: {} };
   if (!ch.length) return info;
-  var baseDb = readDB(), B = rowsOf(baseDb), C = rowsOf(db);
-  backupDB();
+  SYNC_DRY = !!dry;
+  var baseDb = readDB();
+  (baseDb.S || []).forEach(migrateS); (db.S || []).forEach(migrateS);
+  var B = rowsOf(baseDb), C = rowsOf(db);
+  if (!SYNC_DRY) backupDB();
   if (!db.nid) db.nid = 1000;
   function fin(tab) { return mergeRows(B[tab].rows, readRows(tab), C[tab].rows); }
   if (ch.indexOf('Santri') > -1) applySantri(db, baseDb, info);
@@ -454,46 +536,80 @@ function syncSheets(db) {
   if (ch.indexOf('Pengumuman') > -1) applyPengumuman(db, fin('Pengumuman'));
   if (ch.indexOf('Perpustakaan') > -1) applyPustaka(db, 'P', fin('Perpustakaan'), info);
   if (ch.indexOf('Materi') > -1) applyPustaka(db, 'M', fin('Materi'), info);
+  SYNC_DRY = false;
   delete info.dihapus;
   return info;
 }
 function applySantri(db, baseDb, info) {
-  var rows = readRows('Santri'), old = db.S || [], byId = {}, byName = {}, out = [], used = {}, bId = {}, AKm = akunMap();
+  var tbl = sheetValues('Santri'), head = tbl[0] || [], H = {};
+  head.forEach(function (h, i) { H[String(h).trim().toLowerCase()] = i; });
+  function ci(names) { for (var i = 0; i < names.length; i++) { var k = names[i].toLowerCase(); if (H[k] !== undefined) return H[k]; } return -1; }
+  var C = { id: ci(['ID']), n: ci(['Nama']), tl: ci(['Tempat Lahir']), tgl: ci(['Tanggal Lahir']), ttl: ci(['Tempat, Tanggal Lahir']), alm: ci(['Alamat Lengkap', 'Alamat']), kel: ci(['Kelurahan']), kec: ci(['Kecamatan']), kab: ci(['Kota/Kabupaten']), kl: ci(['Kelas']), pd: ci(['Pondok']), km: ci(['Kamar']), tel: ci(['No. WhatsApp']), st: ci(['Status']), un: ci(['Username']), pw: ci(['Kata Sandi']), ak: ci(['Akun']), tg: ci(['Target Hafalan (juz)']), cat: ci(['Catatan Wali']) };
+  function g(r, k) { return C[k] < 0 ? null : sv(r[C[k]]); }
+  var rows = tbl.slice(1).filter(function (r) { return r.some(function (c) { return sv(c) !== ''; }); });
+  var old = db.S || [], byId = {}, byName = {}, out = [], used = {}, bId = {}, AKm = akunMap();
   (baseDb.S || []).forEach(function (x) { bId[x.id] = x; });
   old.forEach(function (x) { byId[x.id] = x; byName[String(x.n).toLowerCase()] = x; });
-  var F = [['n', 1, ''], ['ttl', 2, '-'], ['al', 3, '-'], ['kl', 4, '-'], ['km', 5, '-'], ['tel', 6, ''], ['cat', 12, '']];
+  var TXT = ['n', 'tl', 'alm', 'kel', 'kec', 'kab', 'pd', 'km', 'tel', 'cat'];
+  var PD = ['Induk', 'HMC', 'HMA', 'HMS', "Haji Ya'qub", 'Darussalam'];
   rows.forEach(function (r) {
-    var nm = sv(r[1]);
+    var nm = g(r, 'n');
     if (!nm) return;
-    var id = num(r[0]), x = (!isNaN(id) && byId[id]) || byName[nm.toLowerCase()];
+    var id = C.id < 0 ? NaN : num(r[C.id]), x = (!isNaN(id) && byId[id]) || byName[nm.toLowerCase()], isNew = false;
     if (x && used[x.id]) { info.peringatan.push('Santri: nama kembar "' + nm + '" ditambahkan sebagai santri baru'); x = null; }
     if (!x) {
-      x = { id: db.nid++, aktif: true, nilai: [], absen: [], haf: [], tab: [] };
-      F.forEach(function (f) { x[f[0]] = f[2]; });
-      info.tambah++;
+      x = { id: db.nid++, aktif: true, nilai: [], absen: [], haf: [], tab: [], tl: '', tgl: '', alm: '', kel: '', kec: '', kab: '', kl: '-', pd: '', km: '-', tel: '' };
+      info.tambah++; isNew = true;
     }
-    var b = bId[x.id];
-    F.forEach(function (f) {
-      var sh = sv(r[f[1]]), bs = b ? String(b[f[0]] == null ? '' : b[f[0]]).trim() : null;
-      if (bs === null || sh !== bs) x[f[0]] = sh || f[2];
+    var b = bId[x.id], vals = {}, tglRaw = C.tgl >= 0 ? r[C.tgl] : null;
+    TXT.forEach(function (k) { vals[k] = g(r, k); });
+    if (vals.tl === null && C.ttl >= 0) {            // format lama: "Tempat, Tanggal Lahir"
+      var tt = sv(r[C.ttl]), ii = tt.indexOf(',');
+      vals.tl = ii > -1 ? tt.slice(0, ii).trim() : tt; tglRaw = ii > -1 ? tt.slice(ii + 1).trim() : '';
+    }
+    TXT.forEach(function (k) {
+      var sh = vals[k];
+      if (sh === null) return;
+      var bs = b ? String(b[k] == null ? '' : b[k]).trim() : null;
+      if (k === 'km' && bs === '-') bs = '';
+      if (bs === null || sh !== bs) x[k] = (k === 'km' && !sh) ? '-' : (k === 'pd' ? (PD.filter(function (p) { return p.toLowerCase() === sh.toLowerCase(); })[0] || sh) : sh);
     });
-    var sAktif = !/^nonaktif/i.test(sv(r[7])), bAktif = b ? b.aktif !== false : null;
+    if (!x.km) x.km = '-';
+    var klS = g(r, 'kl');
+    if (klS !== null) { var bk = b ? String(b.kl === '-' ? '' : (b.kl || '')).trim() : null; if (bk === null || klS !== bk) x.kl = normKelas(klS) || '-'; }
+    if (tglRaw !== null) {
+      var iso = parseTglID(tglRaw), bi = b ? (b.tgl || '') : null;
+      if (sv(tglRaw) !== '' && !iso) info.peringatan.push('Santri ' + nm + ': tanggal lahir "' + sv(tglRaw) + '" tidak terbaca (tulis 12/11/2010 atau 12 November 2010)');
+      else if (bi === null || iso !== bi) x.tgl = iso;
+    }
+    var sAktif = C.st < 0 ? true : !/^nonaktif/i.test(g(r, 'st')), bAktif = b ? b.aktif !== false : null;
     if (bAktif === null || sAktif !== bAktif) x.aktif = sAktif;
-    var tgS = num(r[11]), tgB = b && b.tg && b.tg.j ? b.tg.j : NaN;
-    if (!(tgS === tgB || (isNaN(tgS) && isNaN(tgB)))) { if (!isNaN(tgS) && tgS > 0) x.tg = { j: tgS, d: (x.tg && x.tg.d) || '' }; else delete x.tg; }
-    accountOps(x, r, AKm, info);
+    if (C.tg >= 0) {
+      var tgS = num(r[C.tg]), tgB = b && b.tg && b.tg.j ? b.tg.j : NaN;
+      if (!(tgS === tgB || (isNaN(tgS) && isNaN(tgB)))) { if (!isNaN(tgS) && tgS > 0) x.tg = { j: tgS, d: (x.tg && x.tg.d) || '' }; else delete x.tg; }
+    }
+    if (isNew) {
+      var miss = [];
+      if (!x.tl) miss.push('Tempat Lahir'); if (!x.tgl) miss.push('Tanggal Lahir'); if (!x.alm) miss.push('Alamat Lengkap');
+      if (!x.kel) miss.push('Kelurahan'); if (!x.kec) miss.push('Kecamatan'); if (!x.kab) miss.push('Kota/Kabupaten');
+      if (!x.kl || x.kl === '-') miss.push('Kelas'); if (!x.pd) miss.push('Pondok'); if (!x.tel) miss.push('No. WhatsApp');
+      if (miss.length) info.peringatan.push('Santri ' + nm + ' belum lengkap: ' + miss.join(', '));
+    }
+    derive(x);
+    if (!SYNC_DRY) accountOps(x, g(r, 'ak') || '', g(r, 'un') || '', g(r, 'pw') || '', AKm, info);
     used[x.id] = 1;
     out.push(x);
   });
   old.forEach(function (x) {
     if (used[x.id]) return;
-    if (bId[x.id]) { info.hapus++; info.dihapus[x.id] = 1; try { delAkun(x.id); } catch (e) {} }
-    else out.push(x);            // santri yang baru ditambah dari aplikasi tetap dipertahankan
+    if (bId[x.id]) { info.hapus++; info.dihapus[x.id] = 1; if (!SYNC_DRY) { try { delAkun(x.id); } catch (e) {} } }
+    else out.push(x);
   });
   db.S = out;
 }
-function accountOps(x, r, AKm, info) {
-  var cmd = sv(r[10]).toLowerCase(), uIn = sv(r[8]), pIn = sv(r[9]), acc = AKm[String(x.id)], res;
+function accountOps(x, cmd, uIn, pIn, AKm, info) {
+  cmd = String(cmd || '').toLowerCase();
+  var acc = AKm[String(x.id)], res;
   if (cmd === 'hapus') {
     if (acc) { delAkun(x.id); delete AKm[String(x.id)]; x.un = ''; info.akun++; }
     return;
