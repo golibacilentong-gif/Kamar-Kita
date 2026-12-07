@@ -8,7 +8,7 @@
 var ADMIN_USER = 'admin';
 var ADMIN_PASS = '88347931';
 var SESI_HARI = 30;           // lama login tetap aktif (hari)
-var SERVER_VER = '2026.11.9'; // jangan diubah; dipakai aplikasi untuk memeriksa versi
+var SERVER_VER = '2026.11.10'; // jangan diubah; dipakai aplikasi untuk memeriksa versi
 
 /* ---------- Pintu masuk ---------- */
 function doGet() { return out({ ok: true, info: 'API Aplikasi Santri aktif' }); }
@@ -333,7 +333,7 @@ function getSeen() {
    Setiap tab di bawah bisa diedit langsung di Google Spreadsheet (tambah, ubah, hapus baris).
    Perubahan diterapkan ke aplikasi saat admin membuka aplikasi, menekan tombol Sinkron,
    atau menyimpan dari aplikasi. Kolom ID dikosongkan untuk baris baru. */
-var TABS = ['Santri', 'Pengurus', 'Nilai', 'Absen', 'Hafalan', 'Tabungan', 'Agenda', 'Pengumuman', 'Perpustakaan', 'Materi'];
+var TABS = ['Santri', 'Pengurus', 'Nilai', 'Hafalan', 'Agenda', 'Pengumuman', 'Perpustakaan', 'Materi'];
 
 function tz() { return Session.getScriptTimeZone(); }
 function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -461,9 +461,7 @@ function rowsOf(db) {
   });
   ab.sort(function (a, b) { return a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0; });
   T.Nilai = { head: ['Santri', 'Kelas', 'Mata Pelajaran', 'Nilai', 'Semester', 'ID Santri'], rows: nl };
-  T.Absen = { head: ['Tanggal', 'Santri', 'Kelas', 'Status', 'ID Santri'], rows: ab };
   T.Hafalan = { head: ['Santri', 'Kelas', 'Surat', 'Ayat', 'Tanggal', 'ID Santri'], rows: hf };
-  T.Tabungan = { head: ['Waktu', 'Santri', 'Jenis', 'Keperluan', 'Nominal', 'ID Santri'], rows: tb };
   T.Agenda = { head: ['Tanggal', 'Judul', 'Jam', 'Tempat'], rows: (db.G || []).map(function (g) { return [g.d, g.j, g.w || '', g.p || '']; }) };
   T.Pengumuman = { head: ['Waktu', 'Judul', 'Isi'], rows: (db.N || []).map(function (n) { return [fDT(new Date(n.t)), n.j, n.i]; }) };
   T.Perpustakaan = { head: ['Judul', 'Folder (Fan)', 'Tautan Google Drive', 'Ditambahkan'], rows: (db.P || []).map(function (x) { return [x.n, x.f || '', x.u || '', x.d || '']; }) };
@@ -530,7 +528,7 @@ function syncSheets(db, dry) {
   if (!db.nid) db.nid = 1000;
   function fin(tab) { return mergeRows(B[tab].rows, readRows(tab), C[tab].rows); }
   if (ch.indexOf('Santri') > -1) applySantri(db, baseDb, info);
-  ['Nilai', 'Absen', 'Hafalan', 'Tabungan'].forEach(function (n) { if (ch.indexOf(n) > -1) applyKid(db, n, fin(n), info); });
+  ['Nilai', 'Hafalan'].forEach(function (n) { if (ch.indexOf(n) > -1) applyKid(db, n, fin(n), info); });
   if (ch.indexOf('Pengurus') > -1) applyPengurus(db, fin('Pengurus'));
   if (ch.indexOf('Agenda') > -1) applyAgenda(db, fin('Agenda'));
   if (ch.indexOf('Pengumuman') > -1) applyPengumuman(db, fin('Pengumuman'));
@@ -681,6 +679,7 @@ function applyPengurus(db, rows) {
       for (var i = 0; i < oldM.length; i++) {
         if (String(oldM[i].n).toLowerCase() === nm && String(oldM[i].j).toLowerCase() === jb) { m = oldM.splice(i, 1)[0]; break; }
       }
+      if (!m) { var byN = oldM.filter(function (z) { return String(z.n).toLowerCase() === nm; }); if (byN.length === 1) { m = byN[0]; oldM.splice(oldM.indexOf(m), 1); } }
       if (!m) m = { id: db.nid++ };
       m.n = sv(r[1]); m.j = sv(r[2]); m.k = sv(r[3]); m.r = sv(r[4]);
       return m;
