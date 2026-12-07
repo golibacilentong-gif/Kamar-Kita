@@ -435,6 +435,85 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 .bn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.bn small{display:block;font-size:11px;color:var(--soft);margin-top:3px}
 .ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(32px,1fr));gap:6px;margin-top:auto}.ba button{height:34px;min-width:0;width:100%;border-radius:11px;background:var(--acs);border:0;font-size:14px;padding:0}.ba .bo{grid-column:1/-1;background:linear-gradient(135deg,#3b8bff,#1d5be0);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap}.ba .bx{background:rgba(194,75,75,.12)}
 @media(min-width:900px){#v-pus .dg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+
+/* ===== v2026.11.15: penyegaran tampilan (lebih ringkas, halus, tidak mencolok) ===== */
+@font-face{font-family:'KFGQPC Hafs';src:url('https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.woff2') format('woff2'),url('https://static-cdn.tarteel.ai/qul/fonts/UthmanicHafs_V22.ttf') format('truetype');font-display:swap}
+:root{--bg:#f3f6fc;--sf:#fff;--sf2:#eef2fa;--tx:#111a2e;--soft:#5a6783;--mute:#8e99b1;--ac:#2563eb;--acs:#e8efff;--bd:rgba(17,26,46,.08);--sh:0 1px 2px rgba(17,26,46,.04),0 8px 16px -12px rgba(17,26,46,.16);--g:linear-gradient(135deg,#2563eb,#3b82f6)}
+body{font-size:14px}
+.app{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* beranda */
+.dh{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 62px;border-radius:0 0 22px 22px;background:linear-gradient(160deg,#1d4cbd,#3578e6)}
+.dtop{gap:10px}.dav{width:40px;height:40px}
+.dwho .hi{font-size:11px}.dwho b{font-size:15px;margin:0}.dwho small{font-size:11px}
+.tg{height:26px;padding:2px}.tg span{width:26px;height:22px}.tg span svg{width:13px;height:13px}
+.bl{width:34px;height:34px;border-radius:10px}.bl svg{width:18px;height:18px}
+.pc.dc2{margin:-46px 0 0;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh);display:block}
+.ck{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.ck-l small{display:block;font-size:11px;color:var(--soft);font-weight:600;margin-bottom:2px}
+.dtm{font-size:28px;font-weight:700;letter-spacing:.3px;margin:0;line-height:1.1;font-variant-numeric:tabular-nums}.dtm small{font-size:14px;font-weight:600;color:var(--mute);margin-left:1px}
+.ck-r{text-align:right;min-width:0}.ck-r b{display:block;font-size:12.5px;font-weight:600}.ck-r small{display:block;font-size:11.5px;color:var(--soft);margin-top:2px}
+.pry{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--sf2);border:1px solid var(--bd);color:var(--tx)}
+.pry.soon{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35)}
+.pry-h{margin-bottom:6px;font-size:10.5px;letter-spacing:.05em;font-weight:700;color:var(--soft);text-transform:uppercase}
+.pcity{background:var(--sf);border:1px solid var(--bd);color:var(--tx)!important;padding:3px 9px;font-size:11px;font-weight:600}
+.pnm{font-size:17px;line-height:1.1}.ptm{font-size:11.5px;color:var(--soft);opacity:1;margin-top:2px}
+.pry .pr2 b{font-size:18px}.pry .pr2 small{font-size:10.5px;color:var(--soft);opacity:1}
+.pbar2{height:4px;margin:9px 0 8px;background:var(--bd)}.pbar2 i{background:linear-gradient(90deg,#3b82f6,#22c55e)}.pry.soon .pbar2 i{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.pchips{gap:4px}.pc1{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:4px 1px}.pc1 small{font-size:8.5px;color:var(--soft);opacity:1}.pc1 b{font-size:11px}
+.pc1.on{background:var(--ac);border-color:var(--ac);color:#fff}.pc1.on small{color:rgba(255,255,255,.85)}
+.sh3{font-size:15px;font-weight:700;margin:20px 2px 10px}.sh3 a{font-size:12px}
+.mp{gap:8px}
+.tile{aspect-ratio:auto;height:74px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);box-shadow:var(--sh);gap:5px;padding:6px 2px;font-size:10.5px;font-weight:600;color:var(--tx)}
+.tile.dk{background:var(--sf);color:var(--tx)}.tile .ti{width:28px;height:28px}
+.tile .nb{top:4px;right:4px;min-width:16px;height:16px;font-size:9.5px}
+.kcard{flex:0 0 184px;height:82px;border-radius:15px;padding:11px 13px;box-shadow:0 8px 16px -10px rgba(10,30,90,.55)}.kcard b{font-size:15px;line-height:1.2}.kcard small{font-size:11px}
+.akc{border-radius:14px;padding:10px 12px;gap:10px}
+/* kepala halaman, navigasi bawah */
+.top{padding:8px 14px;gap:8px}.top .ib{width:34px;height:34px;border-radius:10px;font-size:15px}.top .logo{width:34px;height:34px;border-radius:10px}.top h1{font-size:15px}.top small{font-size:9.5px}
+#who{height:30px!important;font-size:11.5px!important;padding:0 9px!important}
+.bn2{height:calc(58px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;box-shadow:0 -4px 18px -10px rgba(17,26,46,.28);padding:0 8px env(safe-area-inset-bottom,0px)}
+.bn2 button{width:58px;height:48px;font-size:9.5px}.bn2 button svg{width:21px;height:21px}
+.bn2 .fab{width:50px;height:50px;margin-top:-24px;border:4px solid var(--bg);box-shadow:0 8px 16px -8px rgba(37,99,235,.7)}.bn2 .fab .lgl{width:24px;height:26px}
+/* tombol, isian */
+.btn{border-radius:12px;padding:11px 16px;font-size:13.5px;font-weight:600;background:var(--ac);box-shadow:0 1px 2px rgba(37,99,235,.35),0 8px 14px -10px rgba(37,99,235,.7)}
+.btn.o{background:var(--sf);border:1px solid var(--bd);color:var(--tx);box-shadow:none}
+.btn.add2{color:var(--ac);border-color:rgba(37,99,235,.3);background:rgba(37,99,235,.05)}
+.mini{border-radius:10px;padding:6px 11px;font-size:11.5px}
+.srow .btn{height:42px;padding:0 12px}.srow .btn:not(.o){box-shadow:0 1px 2px rgba(37,99,235,.35),0 8px 14px -10px rgba(37,99,235,.7)}
+.srch,.sfind .srch{height:44px;padding:0 14px;border-radius:12px;font-size:14px;box-shadow:none}.sfind .srch{padding-left:40px}
+.card{border-radius:16px}
+.sheet{border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.opt{padding:10px;border-radius:14px;margin-bottom:8px}.opt .oi{width:40px;height:40px;font-size:19px;border-radius:13px}.opt b{font-size:13.5px}.opt small{font-size:11.5px}
+/* kartu ringkasan */
+.shero,.phero{border-radius:18px;padding:13px;background:linear-gradient(135deg,#2145b3,#2f6ae0);box-shadow:0 12px 24px -16px rgba(33,69,179,.6);margin-bottom:10px}
+.sh-t b,.ph-t b{font-size:26px}.sh-t span,.ph-t span{font-size:12px}.sh-ic,.ph-ic{width:40px;height:40px;border-radius:13px;font-size:19px}
+.sh-st,.ph-st{margin-top:10px;gap:6px}.sh-st>div,.ph-st>div{padding:6px 4px;border-radius:11px}.sh-st b,.ph-st b{font-size:16px}.sh-st small,.ph-st small{font-size:10px}
+.chp{padding:6px 12px;font-size:12px}
+.sc2{padding:10px 12px 10px 14px;border-radius:16px;margin-bottom:8px;gap:10px}.sc2 .av{width:42px;height:42px;border-radius:14px;font-size:13px}.sn2{font-size:13.5px}.sch span{font-size:10.5px;padding:2px 8px}.ss2{font-size:10.5px}
+.act2{padding:10px 12px;border-radius:14px}.act2 .ai2{width:38px;height:38px;border-radius:12px;font-size:18px}.act2 b{font-size:13px}
+.fcd{padding:11px;border-radius:15px}.fcd .fi,.fhd .fi{width:36px;height:36px;font-size:18px;border-radius:12px}.fcd b{font-size:13px}
+.bkc{padding:8px;border-radius:15px}.bk{height:84px}.bk b{font-size:30px}.bn b{font-size:12.5px}.ba button{height:30px;font-size:13px;border-radius:9px}.ba .bo{font-size:12px}
+.fhd{padding:8px 10px;border-radius:15px}.fnw{padding:10px;border-radius:12px;font-size:12.5px}
+@media(min-width:900px){.tile{height:92px;font-size:12px}.tile .ti{width:34px;height:34px}.dtm{font-size:34px}}
+/* Al-Qur'an: mirip mushaf Madinah */
+.mq,.ayt,.bsm,.sbn,.sbn b{font-family:var(--qf,'KFGQPC Hafs'),'Amiri Quran','Noto Naskh Arabic',serif}
+.mush{padding:10px 12px 14px;border-radius:16px;outline-offset:-7px}.mh{font-size:12.5px;padding:0 6px 8px}
+.sbn{margin:12px 0 6px;padding:5px 38px;font-size:calc(var(--qz,28px)*.86);border-radius:6px;line-height:1.7;box-shadow:inset 0 0 0 2.5px var(--mb),inset 0 0 0 3.5px var(--gd)}.sbn .orn{font-size:20px}
+.bsm{display:flex;align-items:center;gap:12px;font-size:calc(var(--qz,28px)*.95);margin:2px 0 0;line-height:1.9;justify-content:center}
+.bsm:before,.bsm:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gd))}.bsm:after{transform:scaleX(-1)}
+.mq{word-spacing:.02em;margin:0 0 2px}.ayt{line-height:var(--ql,2.15)}
+.an{font-size:.46em;margin:0 .35em;box-shadow:0 0 0 1.5px var(--mb),0 0 0 2.5px var(--gd)}
+
+/* v2026.11.15 (lanjutan) */
+.dtm small{display:inline}.pcity{text-transform:none;letter-spacing:0}.tile.dk{box-shadow:var(--sh)}
+.akc .ai{width:34px;height:34px;border-radius:11px}.akc .ai svg{width:100%;height:100%}.akc b{font-size:13.5px}.akc small{font-size:11.5px}.akc .tm{font-size:11px}
+#v-menu .hd{text-align:left;padding:14px 16px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,#2145b3,#2f6ae0);box-shadow:0 12px 24px -16px rgba(33,69,179,.6)}
+#v-menu .hd h2{font-size:17px;margin:0}#v-menu .hd p{font-size:12px;margin:2px 0 0;opacity:.9}
+#mrows .mr{padding:9px 12px;gap:12px;border-radius:14px;margin-bottom:6px}#mrows .mr b{font-size:13.5px;font-weight:600}
+#mrows .mi2{width:32px;height:32px;font-size:19px!important;display:grid;place-items:center}#mrows .mi2 svg{width:30px;height:30px}
+#mrows .mr:after{content:"›";margin-left:auto;color:var(--mute);font-size:20px;line-height:1}
+
+.kc{padding-left:16px;padding-right:16px;scroll-padding-left:16px}
+.kcard.k0{background:linear-gradient(135deg,#1e3a8a,#2f5fd0)}.kcard.k1{background:linear-gradient(135deg,#2563eb,#3b82f6)}.kcard.k2{background:linear-gradient(135deg,#4338ca,#6366f1)}
 </style></head>
 <body class="onhome">
 <script>(function(){var a=window.SANTRI_API||"";if(/^https:\/\//.test(a)){document.documentElement.className+=" rm";setTimeout(function(){document.documentElement.classList.add("ready")},15000)}})()</script>
@@ -500,7 +579,7 @@ html.rm:not(.ready) #boot{display:flex}html.rm:not(.ready) .app,html.rm:not(.rea
 <div class="card note" id="gate" style="display:none;margin-bottom:12px"></div>
 <section class="view on" id="v-home"><div class="dash" id="dash"></div><div id="legacy" hidden><span id="hn"></span><span id="s1"></span><span id="s2"></span><span id="s3"></span></div></section>
 <section class="view" id="v-act"><div class="hd"><h2>Pengumuman &amp; Jadwal</h2><p>Informasi terbaru dari pengurus</p></div><h3 class="seg">Pengumuman<button class="mini adm" data-act="anp">+ Tambah</button></h3><div id="pnl"></div><h3 class="seg">Jadwal Terdekat<button class="mini adm" data-act="aag">+ Tambah</button></h3><div id="agl"></div></section>
-<section class="view" id="v-org"><div class="card ag"><div class="ad">🏛</div><div style="flex:1"><b id="orgN"></b><span><span id="onum">10</span> organisasi · <span id="tot">0</span> pengurus</span></div><button class="ib" data-act="eon">✎</button></div><button class="btn" style="width:100%;margin-bottom:12px" data-act="apeng">+ Tambah Pengurus</button><h3 class="seg">Struktur Kepengurusan<button class="mini" data-act="aorg">+ Tambah organisasi</button></h3><div id="orgs"></div></section>
+<section class="view" id="v-org"><div class="card ag"><div class="ad">🏛</div><div style="flex:1"><b id="orgN"></b><span><span id="onum">10</span> organisasi · <span id="tot">0</span> pengurus</span></div><button class="ib" data-act="eon">✎</button></div><button class="btn o add2" style="width:100%;margin-bottom:10px" data-act="apeng">＋ Tambah Pengurus</button><h3 class="seg">Struktur Kepengurusan<button class="mini" data-act="aorg">+ Tambah organisasi</button></h3><div id="orgs"></div></section>
 <section class="view" id="v-mat"><button class="btn" style="width:100%;margin-bottom:12px" data-act="gdl" data-a="M">+ Tambah dari Google Drive</button><input type="file" id="fiM" accept=".doc,.docx,.pdf" multiple hidden><div class="dg" id="dM"></div></section>
 <section class="view" id="v-pus"><div id="phero"></div><button class="btn adm" style="width:100%;margin-bottom:10px" data-act="ubm">⬆ Upload Berkas ▾</button><input type="file" id="fiK" accept=".pdf,application/pdf" multiple hidden><div id="upg" style="font-size:12px;color:var(--soft);line-height:1.6;margin-bottom:8px"></div><input type="file" id="fiP" accept=".pdf" multiple hidden><div class="sfind"><span class="sfi">🔍</span><input class="srch" id="ps" placeholder="Cari judul kitab atau fan..."></div><div id="fnav"></div><div class="dg" id="dP"></div></section>
 
@@ -869,7 +948,7 @@ var API=(window.SANTRI_API&&/^https:\/\//.test(window.SANTRI_API))?window.SANTRI
 try{TOK=localStorage.getItem('santri-tok')||sessionStorage.getItem('santri-tok')||''}catch(e){}
 function ensureK(){}
 function api(a,d){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a:a,tok:TOK},d||{}))}).then(function(r){return r.json()})}
-var APP_VER='2026.11.14',SRV='';
+var APP_VER='2026.11.15',SRV='';
 function setVer(){var e=$('ver');if(e)e.textContent='Versi aplikasi '+APP_VER+(REMOTE?' · versi server '+(SRV||'lama (perbarui Code.gs)'):'')}
 function setSync(t){var e=$('syn');if(e)e.textContent=t}
 function save(){if(!REMOTE){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}return}if(me!=='admin'||!LOADED)return;DIRTY++;clearTimeout(stm);SAV=true;setSync('Menyimpan...');
@@ -885,7 +964,7 @@ var _ra=renderAll;renderAll=function(){try{_ra()}catch(e){console.error('renderA
 var _go=go;go=function(v){_go(v);if(REMOTE&&!adm()&&LOADED&&!SEENV[v]){SEENV[v]=1;lg('Membuka menu '+({home:'Beranda',pus:'Perpustakaan',tab:'Tabungan',qur:"Al-Qur'an",pro:'Profil',rap:'Raport',menu:'Menu'}[v]||v))}};
 /* login */
 function showLogin(msg){document.documentElement.classList.add('ready');$('lgn').style.display='flex';$('le').textContent=msg||''}
-function fixDB(){try{(DB.S||[]).forEach(migrate)}catch(e){}var OD=window.SANTRI_ORG||'FS2M JABODETABEK';if(typeof DB.org!=='string'||!DB.org||/^Pondok Pesantren( Al-Amin)?$/.test(DB.org))DB.org=OD;['O','S','P','M','G','N'].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});if(!DB.log)DB.log=[];DB.S.forEach(function(x){['nilai','absen','haf','tab'].forEach(function(k){if(!Array.isArray(x[k]))x[k]=[]})});
+function fixDB(){try{(DB.S||[]).forEach(migrate)}catch(e){}if(typeof normData==='function')try{normData()}catch(e){}var OD=window.SANTRI_ORG||'FS2M JABODETABEK';if(typeof DB.org!=='string'||!DB.org||/^Pondok Pesantren( Al-Amin)?$/.test(DB.org))DB.org=OD;['O','S','P','M','G','N'].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});if(!DB.log)DB.log=[];DB.S.forEach(function(x){['nilai','absen','haf','tab'].forEach(function(k){if(!Array.isArray(x[k]))x[k]=[]})});
  if(!Array.isArray(DB.F))DB.F=['Fiqih','Ushul Fiqih','Nahwu','Sharaf','Balaghah','Mantiq','Tafsir',"Ulumul Qur'an",'Hadis','Mushthalah Hadis','Akidah / Tauhid','Tasawuf / Akhlak','Tarikh / Sirah','Faraidh','Tajwid / Qiraat','Lainnya'];
  DB.P.forEach(function(q){if(q.f&&DB.F.indexOf(q.f)<0)DB.F.push(q.f)})}
 function applyLoad(r,first){document.documentElement.classList.add('ready');DB=r.db||{org:'Pondok Pesantren',O:[],nid:1000,S:[],P:[],M:[],G:[],N:[],log:[]};fixDB();ACT=r.log||[];SEEN=r.seen||{};if(r.sheetUrl)SHEET_URL=r.sheetUrl;if(r.wil)mergeWil(r.wil);
@@ -1052,7 +1131,7 @@ function renderHome(){var el=$('dash');if(!el)return;var isA=adm(),x=isA?null:sn
  if(isA){var st=todayStats();pct=st.tot?Math.round(st.h*100/st.tot):0;title='Absensi Hari Ini';big='<b>'+st.h+'</b> dari '+st.tot+' <span>Santri Hadir</span>';cta='data-go="abs"';ctaTxt='Isi Absen'}
  else{var n=x?Object.keys(hafSet(x)).length:0,eq=n/(6236/30),tj=(x&&x.tg&&x.tg.j)?x.tg.j:30;pct=Math.min(100,Math.round(eq*100/tj));title='Progres Hafalan Kamu';big='<b>'+eq.toFixed(1)+'</b> dari '+tj+' <span>Juz Selesai</span>';cta='data-act="gohaf"';ctaTxt='Lanjut Hafalan'}
  var head='<div class="dh"><div class="dtop"><div class="dav'+((!x||!x.foto)&&isA?' lw':'')+'" data-go="menu">'+avt+'</div><div class="dwho"><small class="hi">Halo,</small><b>'+esc(isA?'Admin SAHIFA':(x?x.n:name))+'</b><small>'+(isA?esc(DB.org||''):(x?esc(x.kl)+' · Kamar '+esc(x.km):''))+'</small></div><button class="tg" id="tgl" aria-label="Mode terang atau gelap"><span class="'+(dark?'':'on')+'"><svg><use href="#n-sun"/></svg></span><span class="'+(dark?'on':'')+'"><svg><use href="#n-moon"/></svg></span></button><button class="bl" data-go="act" aria-label="Pengumuman"><svg><use href="#n-bell"/></svg>'+((DB.N||[]).length?'<i></i>':'')+'</button></div></div>';
- var pc='<div class="pc dc2"><div class="dts"><svg><use href="#i-clock"/></svg>Waktu sekarang</div><div class="dtm" id="clk">--:--:--</div><div class="ddt"><div class="dpill"><small>Hijriyah</small><b id="hj">-</b></div><div class="dpill"><small>Masehi</small><b id="ms">-</b></div></div><div class="pry" id="pry"></div></div>';
+ var pc='<div class="pc dc2"><div class="ck"><div class="ck-l"><small>Waktu sekarang</small><div class="dtm" id="clk">--:--</div></div><div class="ck-r"><b id="ms">-</b><small id="hj">-</small></div></div><div class="pry" id="pry"></div></div>';
  var pages=menuPages(),mg='<div class="mg">'+pages.map(function(p,pi){return '<div class="mp">'+p.map(function(m,i){return tileHtml(m,pi===0&&i===0)}).join('')+'</div>'}).join('')+'</div><div class="dots">'+pages.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>'}).join('')+'</div>';
  var katT,katGo,kat='';
  if(isA){katT='Kategori Kelas';katGo='san';var cls={};DB.S.forEach(function(s){if(s.aktif===false)return;var k=s.kl||'-',c=cls[k]=cls[k]||{t:0,h:0};c.t++;var e=s.absen.filter(function(q){return q.d===today()})[0];if(e&&e.s==='Hadir')c.h++});
@@ -1113,10 +1192,10 @@ function nextPray(){var now=Date.now(),k=kotaNow(),c=KOTA[k],P=[['Subuh','subuh'
 function tzLbl(){var z=-new Date().getTimezoneOffset()/60;return z===7?'WIB':z===8?'WITA':z===9?'WIT':'GMT'+(z>=0?'+':'')+z}
 function pad2(x){return x<10?'0'+x:''+x}
 function renderPray(){var el=$('pry');if(!el)return;NP=nextPray();if(!NP){el.style.display='none';return}el.style.display='';var d=new Date(NP.at);
- el.innerHTML='<div class="pry-h"><span>🕌 SHOLAT BERIKUTNYA</span><a class="pcity" data-act="kota">📍 '+esc(NP.k)+' ▾</a></div><div class="pry-m"><div><b class="pnm">'+NP.n+'</b><span class="ptm">'+pad2(d.getHours())+'.'+pad2(d.getMinutes())+' '+tzLbl()+'</span></div><div class="pr2"><b id="pcd">--:--:--</b><small id="pmt"></small></div></div><div class="pbar2"><i id="ppg"></i></div><div class="pchips">'+NP.today.map(function(x){var t=new Date(x.at);return '<div class="pc1'+(x.n===NP.n?' on':'')+'"><small>'+x.n+'</small><b>'+pad2(t.getHours())+'.'+pad2(t.getMinutes())+'</b></div>'}).join('')+'</div>'}
+ el.innerHTML='<div class="pry-h"><span>Sholat berikutnya</span><a class="pcity" data-act="kota">📍 '+esc(NP.k)+' ▾</a></div><div class="pry-m"><div><b class="pnm">'+NP.n+'</b><span class="ptm">'+pad2(d.getHours())+'.'+pad2(d.getMinutes())+' '+tzLbl()+'</span></div><div class="pr2"><b id="pcd">--:--:--</b><small id="pmt"></small></div></div><div class="pbar2"><i id="ppg"></i></div><div class="pchips">'+NP.today.map(function(x){var t=new Date(x.at);return '<div class="pc1'+(x.n===NP.n?' on':'')+'"><small>'+x.n+'</small><b>'+pad2(t.getHours())+'.'+pad2(t.getMinutes())+'</b></div>'}).join('')+'</div>'}
 function hijri(n){try{var o={};new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(n).forEach(function(p){o[p.type]=p.value});var M=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadan','Syawal','Zulkaidah','Zulhijah'];return (+o.day)+' '+M[(+o.month)-1]+' '+o.year+' H'}catch(e){return '-'}}
 function dates(){var n=new Date(),a=$('ms'),h=$('hj');if(a)a.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n);if(h)h.textContent=hijri(n)}
-function tick(){var n=new Date(),e=$('clk');if(e)e.textContent=pad2(n.getHours())+':'+pad2(n.getMinutes())+':'+pad2(n.getSeconds());
+function tick(){var n=new Date(),e=$('clk');if(e)e.innerHTML=pad2(n.getHours())+':'+pad2(n.getMinutes())+'<small>:'+pad2(n.getSeconds())+'</small>';
  var c=$('pcd');if(c){if(!NP||NP.at-Date.now()<=0){renderPray();c=$('pcd')}if(NP&&c){var ms=Math.max(0,NP.at-Date.now()),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s2=sec%60;c.textContent=pad2(h)+':'+pad2(m)+':'+pad2(s2);
   var mc=Math.ceil(ms/60000),t=ms<60000?'kurang dari 1 menit lagi':(mc>=60?'kurang '+Math.floor(mc/60)+' jam'+(mc%60?' '+(mc%60)+' menit':'')+' lagi':'kurang '+mc+' menit lagi'),pm=$('pmt');if(pm)pm.textContent=t;
   var pg=$('ppg');if(pg)pg.style.width=Math.max(0,Math.min(100,(Date.now()-NP.prev)*100/Math.max(1,NP.at-NP.prev)))+'%';var py=$('pry');if(py)py.classList.toggle('soon',ms<=15*60000)}}}
@@ -1295,10 +1374,10 @@ $('mfi').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f||!
 
 /* ===== v2026.11.14: pembaca Al-Qur'an gaya mushaf ===== */
 var ARN=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"],JAR=["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر", "العشرون", "الحادي والعشرون", "الثاني والعشرون", "الثالث والعشرون", "الرابع والعشرون", "الخامس والعشرون", "السادس والعشرون", "السابع والعشرون", "الثامن والعشرون", "التاسع والعشرون", "الثلاثون"];
-var QSET={m:'s',n:1,j:1,f:'Amiri Quran',z:1,th:'mushaf',l:1,b:false,hk:false,wm:'sym',v:'m'},QSIZE=[26,32,38,46,56],QSZN=['Kecil','Sedang','Besar','Sangat besar','Raksasa'],QLH=[2.0,2.35,2.8],QFONT=[['Amiri Quran','Mushaf'],['Scheherazade New','Jelas'],['Noto Naskh Arabic','Naskh'],['Amiri','Amiri'],['Lateef','Lateef']],QTH=[['mushaf','Mushaf'],['putih','Putih'],['malam','Malam']];
-try{var qs0=JSON.parse(localStorage.getItem('santri-q2')||'null');if(qs0)for(var k0 in qs0)QSET[k0]=qs0[k0]}catch(e){}
+var QSET={m:'s',n:1,j:1,f:'KFGQPC Hafs',z:1,th:'mushaf',l:1,b:false,hk:false,wm:'sym',v:'m'},QSIZE=[24,28,32,38,46],QSZN=['Kecil','Sedang','Besar','Sangat besar','Raksasa'],QLH=[1.9,2.15,2.5],QFONT=[['KFGQPC Hafs','Mushaf Madinah'],['Amiri Quran','Amiri Quran'],['Scheherazade New','Jelas'],['Noto Naskh Arabic','Naskh'],['Lateef','Lateef']],QTH=[['mushaf','Mushaf'],['putih','Putih'],['malam','Malam']];
+try{var qs0=JSON.parse(localStorage.getItem('santri-q3')||'null');if(qs0)for(var k0 in qs0)QSET[k0]=qs0[k0]}catch(e){}
 HK=!!QSET.hk;WM=QSET.wm==='abc'?'abc':'sym';
-function qSave(){QSET.hk=HK;QSET.wm=WM;try{localStorage.setItem('santri-q2',JSON.stringify(QSET));localStorage.setItem('santri-last',JSON.stringify({n:QSET.n,f:'',j:'',l:''}))}catch(e){}}
+function qSave(){QSET.hk=HK;QSET.wm=WM;try{localStorage.setItem('santri-q3',JSON.stringify(QSET));localStorage.setItem('santri-last',JSON.stringify({n:QSET.n,f:'',j:'',l:''}))}catch(e){}}
 function juzOfAyah(n,a){var j=1;for(var k=0;k<30;k++){var st=JS[k];if(st[0]<n||(st[0]===n&&st[1]<=a))j=k+1}return j}
 function qFillSel(){var o='',i;if(QSET.m==='s'){for(i=1;i<=114;i++)o+='<option value="'+i+'"'+(i===QSET.n?' selected':'')+'>'+i+'. '+esc(S[i-1].n)+' · '+ARN[i-1]+'</option>'}else{for(i=1;i<=30;i++)o+='<option value="'+i+'"'+(i===QSET.j?' selected':'')+'>Juz '+i+' · الجزء '+JAR[i-1]+'</option>'}$('qsel').innerHTML=o;document.querySelectorAll('[data-qm]').forEach(function(b){b.classList.toggle('on',b.dataset.qm===QSET.m)})}
 function qPanelHtml(){function btn(k,v,l,on){return '<button class="qo'+(on?' on':'')+'" data-qp="'+k+'" data-v="'+esc(String(v))+'">'+esc(l)+'</button>'}
@@ -1351,6 +1430,12 @@ function renderF(k,el){
   nav='<div class="fhd" style="--h:'+hu2+'"><button class="fbk" data-act="fback" aria-label="Kembali ke semua folder">‹</button><span class="fi">📁</span><div class="ft"><b>'+esc(title)+'</b><small>'+fanCount(curFan)+' kitab · urut A-Z</small></div>'+(adm()&&DB.F.indexOf(curFan)>-1?'<div class="fac"><button data-act="frn" aria-label="Ubah nama">✎</button><button class="bx" data-act="fdl" aria-label="Hapus folder">🗑</button></div>':'')+'</div>';
   var L3=DB.P.filter(function(d){return curFan==='__all'||(curFan==='__none'?!d.f:d.f===curFan)}).sort(nameCmp);h=L3.length?L3.map(function(d){return kcard('P',d)}).join(''):'<div class="note" style="grid-column:1/-1">Folder ini masih kosong.</div>'}
  $('fnav').innerHTML=nav;$(el).innerHTML=h}
+
+/* ===== v2026.11.15: penyamaan jabatan/kelas ===== */
+function normData(){if(typeof JABATAN==='undefined'||typeof KELAS_ALL==='undefined'||!DB)return;var SY={'ketua':'Ketua Umum','sekretaris':'Sekretaris Umum','bendahara':'Bendahara Umum'};
+ (DB.O||[]).forEach(function(o){(o.m||[]).forEach(function(m){var j=String(m.j||'').trim(),l=j.toLowerCase(),f=JABATAN.filter(function(x){return x.toLowerCase()===l})[0];m.j=f||SY[l]||j;if(m.k&&m.k!=='-'&&KELAS_ALL.indexOf(m.k)<0){var k=normKelasIn(m.k);if(KELAS_ALL.indexOf(k)>-1)m.k=k}})});
+ (DB.S||[]).forEach(function(x){if(x.kl&&x.kl!=='-'&&KELAS_ALL.indexOf(x.kl)<0){var k=normKelasIn(x.kl);if(KELAS_ALL.indexOf(k)>-1){x.kl=k;derive(x)}}})}
+try{normData()}catch(e){}
 
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
 renderQ();renderAll();setVer();
